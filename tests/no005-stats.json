@@ -1,0 +1,15 @@
+{
+ "generatedAt": "2026-12-08T13:19:48.483Z",
+ "questions": 70,
+ "views": {
+  "3D": 31,
+  "2D": 39
+ },
+ "boards": 6,
+ "theoreticalCombinations": 3887,
+ "testedCombinations": 3887,
+ "successCombinations": 719,
+ "initialOk": 0,
+ "gatePassWithoutTouch": 0,
+ "answerLeaks": 0
+}

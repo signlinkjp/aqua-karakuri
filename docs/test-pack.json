@@ -1,0 +1,1 @@
+{"packId":"test-water-001","version":1,"questions":[{"id":"TEST-M01-Q01","access":"FREE","handler":"choice","ja":{"prompt":"水位が上がると？","hints":["水深を比べよう"]},"en":{"prompt":"What happens as water rises?","hints":["Compare depth"]},"options":["圧力が増す","圧力が減る"],"correctIndex":0}]}

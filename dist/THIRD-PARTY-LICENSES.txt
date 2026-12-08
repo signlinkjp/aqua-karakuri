@@ -1,0 +1,56 @@
+AQUA KARAKURI 🩵 — THIRD-PARTY LICENSES / 第三者ライブラリのライセンス
+=====================================================================
+Version 1.0.0 (Build 1) / 2026-12-08
+
+このアプリには、以下の第三者ソフトウェアが同梱されています。
+アプリ本体（www / iOS バンドル）に含まれるのは three.js と Capacitor ランタイムのみです。
+ビルド時のみ使う開発ツール（@capacitor/cli とその依存）はアプリに同梱されません。
+
+1. three.js — r159 (build/three.min.js)
+   License: MIT
+   Copyright 2010-2023 Three.js Authors
+   https://github.com/mrdoob/three.js
+   SPDX-License-Identifier: MIT
+
+2. Capacitor (@capacitor/core 8.6.2, @capacitor/ios 8.6.2)
+   License: MIT
+   Copyright (c) 2017-present Drifty Co.
+   https://capacitorjs.com/
+   SPDX-License-Identifier: MIT
+
+3. Capacitor CLI (@capacitor/cli 8.6.2) — ビルド時のみ
+   License: MIT
+   Copyright (c) 2017-present Drifty Co.
+
+4. ビルド時のみ使用する開発依存パッケージ（アプリには同梱されません）
+   94 パッケージ。内訳: MIT 67 / ISC 10 / BlueOak-1.0.0 12 / Unlicense 2 /
+   Apache-2.0 2（xcode, elementtree）/ 0BSD 1。
+   すべて許容的なライセンスで、コピーレフトの条件はありません。
+   完全な一覧はソースの tools/deps-licenses.json を参照してください。
+   Apache-2.0 の 2 パッケージはビルド時のみで、再配布物には含まれません。
+
+5. フォント・画像・音声
+   外部フォント・市販画像・外部音声は使っていません。
+   アイコン・起動画面・図はこのプロジェクト内で生成した SVG / PNG、
+   効果音と BGM は WebAudio による合成です。
+
+
+MIT License (three.js / Capacitor)
+----------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

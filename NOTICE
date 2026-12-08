@@ -1,0 +1,14 @@
+AQUA KARAKURI 🩵
+Copyright (c) 2026 T-maks / トモアキ. All rights reserved.
+
+本アプリは、アプリ本体・問題データ・図・アイコン・起動画面・効果音の合成ロジックを
+このプロジェクト内で制作したものです（一部の第三者ライブラリを除く）。
+
+同梱する第三者ソフトウェアとそのライセンスは THIRD-PARTY-LICENSES.txt を参照してください。
+  - three.js (MIT)
+  - Capacitor (@capacitor/core, @capacitor/ios: MIT)
+
+外部通信・トラッキング・広告・解析 SDK は使用していません。
+教材用の近似モデルのため、実際の潜水・設備・安全判断には使用しないでください。
+
+お問い合わせ: t.maks.ts@gmail.com

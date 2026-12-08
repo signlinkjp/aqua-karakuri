@@ -1,0 +1,438 @@
+# AQUA KARAKURI 🩵 — iOS ビルド / TestFlight ワークフロー
+#
+# 手動実行のみ（push では走りません）。実行モードで工程を分けています。
+#   mode=build  : 署名なしのビルド検証だけ。Secrets は一切要求しません（既定）。
+#   mode=sign   : 署名して archive → IPA を作ります（アップロードはしません）。
+#   mode=upload : sign と同じ工程のあと、別ジョブで TestFlight へ送ります。
+#
+# このアプリはオフライン型（外部通信なし）ですが、ビルドには Capacitor の
+# Swift Package 解決のためネットワークを使います。
+#
+# 必要な Secrets（mode=sign / upload のときだけ）:
+#   APP_STORE_CONNECT_KEY_ID / APP_STORE_CONNECT_ISSUER_ID / APP_STORE_CONNECT_PRIVATE_KEY
+#   IOS_TEAM_ID
+#   IOS_DIST_CERT_P12_BASE64 / IOS_DIST_CERT_PASSWORD        （手動署名のとき）
+#   IOS_PROVISIONING_PROFILE_NAME / IOS_PROVISIONING_PROFILE_BASE64 （任意）
+#
+# 入力値・Secrets はすべて env 経由でシェルへ渡し、run: へ直接埋め込みません
+# （シェルインジェクション防止）。mode=build では Apple の API・altool・xcrun 送信
+# 工程は存在するジョブに到達しません。
+
+name: AQUA KARAKURI iOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "build=署名なしビルド検証 / sign=署名してIPA / upload=IPA+TestFlight送信"
+        type: choice
+        options: [build, sign, upload]
+        default: build
+      build_number:
+        description: "Build番号（CURRENT_PROJECT_VERSION）。空なら1"
+        required: false
+        default: "1"
+      signing:
+        description: "署名方式（sign / upload のとき）"
+        type: choice
+        options: [automatic, manual]
+        default: automatic
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aqua-ios-${{ github.event_name }}-${{ inputs.mode }}
+  cancel-in-progress: false
+
+env:
+  SCHEME: App
+  PROJECT: ios/App/App.xcodeproj
+  BUNDLE_ID: jp.signlink.AquaKarakuri
+  MARKETING_VERSION: "1.0.0"
+  NODE_VERSION: "22"
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1) Web バンドルと回帰テスト（Secrets なし / Linux）
+  # ------------------------------------------------------------------
+  web:
+    name: Web bundle and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies (npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: Build www/ from dist/
+        run: npm run www
+
+      - name: Verify the web bundle
+        run: |
+          set -euo pipefail
+          test -f www/index.html
+          test -f www/questions.json
+          test -f www/vendor/three.min.js
+          test -f www/icon-1024.png
+          test -f www/privacy.html
+          test -f www/THIRD-PARTY-LICENSES.txt
+          grep -q "AQUA KARAKURI" www/index.html
+          echo "www files: $(find www -type f | wc -l)"
+
+      - name: Run the repository tests
+        run: npm test
+
+  # ------------------------------------------------------------------
+  # 2) 署名なしの iOS ビルド検証（Secrets なし / macOS）
+  #    CODE_SIGNING_ALLOWED=NO でコンパイルだけを確かめる。
+  # ------------------------------------------------------------------
+  build-unsigned:
+    name: Unsigned iOS build (no secrets)
+    runs-on: macos-26
+    needs: web
+    timeout-minutes: 45
+    env:
+      BUILD_NUMBER_INPUT: ${{ inputs.build_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies (npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: Build www/ from dist/
+        run: npm run www
+
+      - name: Capacitor sync
+        run: npx cap sync ios
+
+      - name: Show the toolchain
+        run: |
+          set -euo pipefail
+          sw_vers
+          xcode-select -p
+          xcodebuild -version
+          node --version
+
+      - name: Verify the project version defaults (Build 1)
+        run: |
+          set -euo pipefail
+          PBX="ios/App/App.xcodeproj/project.pbxproj"
+          grep -q "MARKETING_VERSION = 1.0.0;" "$PBX"
+          grep -q "CURRENT_PROJECT_VERSION = 1;" "$PBX"
+          echo "project defaults: MARKETING_VERSION=1.0.0 / CURRENT_PROJECT_VERSION=1"
+
+      - name: Resolve the build number
+        run: |
+          set -euo pipefail
+          BUILD="${BUILD_NUMBER_INPUT:-1}"
+          case "$BUILD" in
+            ''|*[!0-9]*) echo "build_number must be a positive integer: $BUILD" >&2; exit 1 ;;
+          esac
+          echo "BUILD_NUMBER=$BUILD" >> "$GITHUB_ENV"
+          echo "building MARKETING_VERSION=$MARKETING_VERSION CURRENT_PROJECT_VERSION=$BUILD"
+
+      - name: Show the Xcode project
+        run: xcodebuild -list -project "$PROJECT"
+
+      - name: Unsigned build (no codesign, no Apple API)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            MARKETING_VERSION="$MARKETING_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Confirm the app bundle version
+        run: |
+          set -euo pipefail
+          APP=$(find "$RUNNER_TEMP/DerivedData/Build/Products" -maxdepth 3 -name "App.app" -type d | head -1)
+          test -n "$APP"
+          echo "built: $APP"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "$MARKETING_VERSION"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "$BUILD_NUMBER"
+          echo "verified: $MARKETING_VERSION ($BUILD_NUMBER)"
+
+      - name: Unsigned archive (no signing, no Apple API)
+        run: |
+          set -euo pipefail
+          xcodebuild archive \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/AquaKarakuri-unsigned.xcarchive" \
+            MARKETING_VERSION="$MARKETING_VERSION" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            SKIP_INSTALL=NO \
+            archive
+
+      - name: Verify the unsigned archive
+        run: |
+          set -euo pipefail
+          ARCH="$RUNNER_TEMP/AquaKarakuri-unsigned.xcarchive"
+          APP="$ARCH/Products/Applications/App.app"
+          test -d "$ARCH"
+          test -d "$APP"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")" = "$MARKETING_VERSION"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")" = "$BUILD_NUMBER"
+          echo "unsigned archive verified (no signature, no provisioning profile, no Apple API)"
+          ls -la "$ARCH/Products/Applications"
+
+  # ------------------------------------------------------------------
+  # 3) 署名・archive・IPA 生成（mode=sign / upload のみ）
+  # ------------------------------------------------------------------
+  sign:
+    name: Signed archive and IPA
+    runs-on: macos-26
+    needs: build-unsigned
+    if: ${{ inputs.mode == 'sign' || inputs.mode == 'upload' }}
+    timeout-minutes: 60
+    env:
+      BUILD_NUMBER_INPUT: ${{ inputs.build_number }}
+      SIGNING_STYLE: ${{ inputs.signing }}
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+      IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+      IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+      IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+      IOS_PROVISIONING_PROFILE_NAME: ${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}
+      IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies (npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: Build www/ from dist/
+        run: npm run www
+
+      - name: Capacitor sync
+        run: npx cap sync ios
+
+      - name: Check the required secrets
+        run: |
+          set -euo pipefail
+          missing=""
+          for v in APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_PRIVATE_KEY IOS_TEAM_ID; do
+            eval "val=\${$v:-}"
+            if [ -z "$val" ]; then missing="$missing $v"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "missing secrets:$missing" >&2
+            exit 1
+          fi
+
+      - name: Resolve the build number
+        run: |
+          set -euo pipefail
+          BUILD="${BUILD_NUMBER_INPUT:-1}"
+          case "$BUILD" in
+            ''|*[!0-9]*) echo "build_number must be a positive integer: $BUILD" >&2; exit 1 ;;
+          esac
+          echo "BUILD_NUMBER=$BUILD" >> "$GITHUB_ENV"
+          echo "building MARKETING_VERSION=$MARKETING_VERSION CURRENT_PROJECT_VERSION=$BUILD"
+
+      - name: Write the App Store Connect key
+        run: |
+          set -euo pipefail
+          KEY_DIR="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$KEY_DIR"
+          printf '%s\n' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$KEY_DIR/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+          chmod 600 "$KEY_DIR/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+          echo "ASC_KEY_PATH=$KEY_DIR/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8" >> "$GITHUB_ENV"
+
+      - name: Install the distribution certificate
+        run: |
+          set -euo pipefail
+          if [ -z "${IOS_DIST_CERT_P12_BASE64:-}" ]; then
+            echo "IOS_DIST_CERT_P12_BASE64 is not set — automatic signing will fetch what it needs."
+            echo "SIGNING_KEYCHAIN=" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          printf '%s' "$IOS_DIST_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/distribution.p12"
+          security import "$RUNNER_TEMP/distribution.p12" -k "$KEYCHAIN" -P "$IOS_DIST_CERT_PASSWORD" \
+            -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          echo "SIGNING_KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+
+      - name: Install the provisioning profile
+        run: |
+          set -euo pipefail
+          if [ -z "${IOS_PROVISIONING_PROFILE_BASE64:-}" ]; then
+            echo "IOS_PROVISIONING_PROFILE_BASE64 is not set — Xcode will manage the profile."
+            exit 0
+          fi
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          printf '%s' "$IOS_PROVISIONING_PROFILE_BASE64" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          UUID=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$RUNNER_TEMP/profile.plist")
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          echo "PROFILE_UUID=$UUID" >> "$GITHUB_ENV"
+
+      - name: Archive
+        run: |
+          set -euo pipefail
+          if [ "$SIGNING_STYLE" = "manual" ]; then
+            xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
+              -destination 'generic/platform=iOS' \
+              -archivePath "$RUNNER_TEMP/AquaKarakuri.xcarchive" \
+              MARKETING_VERSION="$MARKETING_VERSION" \
+              CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+              DEVELOPMENT_TEAM="$IOS_TEAM_ID" \
+              CODE_SIGN_STYLE=Manual \
+              CODE_SIGN_IDENTITY="Apple Distribution" \
+              PROVISIONING_PROFILE_SPECIFIER="$IOS_PROVISIONING_PROFILE_NAME" \
+              OTHER_CODE_SIGN_FLAGS="${SIGNING_KEYCHAIN:+--keychain $SIGNING_KEYCHAIN}" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$ASC_KEY_PATH" \
+              -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+              -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
+              archive
+          else
+            xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
+              -destination 'generic/platform=iOS' \
+              -archivePath "$RUNNER_TEMP/AquaKarakuri.xcarchive" \
+              MARKETING_VERSION="$MARKETING_VERSION" \
+              CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+              DEVELOPMENT_TEAM="$IOS_TEAM_ID" \
+              CODE_SIGN_STYLE=Automatic \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$ASC_KEY_PATH" \
+              -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+              -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" \
+              archive
+          fi
+          /usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleShortVersionString' \
+            "$RUNNER_TEMP/AquaKarakuri.xcarchive/Info.plist"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleVersion' "$RUNNER_TEMP/AquaKarakuri.xcarchive/Info.plist")" = "$BUILD_NUMBER"
+          echo "archive version verified: $MARKETING_VERSION ($BUILD_NUMBER)"
+
+      - name: Export options
+        run: |
+          set -euo pipefail
+          STYLE="automatic"
+          if [ "$SIGNING_STYLE" = "manual" ]; then STYLE="manual"; fi
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>$STYLE</string>
+            <key>teamID</key><string>$IOS_TEAM_ID</string>
+            <key>uploadSymbols</key><true/>
+            <key>destination</key><string>export</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>$BUNDLE_ID</key><string>$IOS_PROVISIONING_PROFILE_NAME</string>
+            </dict>
+          </dict>
+          </plist>
+          PLIST
+
+      - name: Export the IPA
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ipa"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/AquaKarakuri.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/ipa" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+            -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
+          ls -lh "$RUNNER_TEMP/ipa"
+
+      - name: Keep the IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: aqua-karakuri-ipa
+          path: ${{ runner.temp }}/ipa/*.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Clean up the keychain
+        if: always()
+        run: |
+          if [ -n "${SIGNING_KEYCHAIN:-}" ]; then
+            security delete-keychain "$SIGNING_KEYCHAIN" || true
+          fi
+
+  # ------------------------------------------------------------------
+  # 4) TestFlight へのアップロード（mode=upload のみ）
+  # ------------------------------------------------------------------
+  upload:
+    name: Upload to TestFlight
+    runs-on: macos-26
+    needs: sign
+    if: ${{ inputs.mode == 'upload' }}
+    timeout-minutes: 30
+    env:
+      APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+    steps:
+      - name: Download the IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: aqua-karakuri-ipa
+          path: ${{ runner.temp }}/ipa
+
+      - name: Write the App Store Connect key
+        run: |
+          set -euo pipefail
+          KEY_DIR="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$KEY_DIR"
+          printf '%s\n' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$KEY_DIR/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+          chmod 600 "$KEY_DIR/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+
+      - name: Upload with altool
+        run: |
+          set -euo pipefail
+          IPA=$(ls "$RUNNER_TEMP"/ipa/*.ipa | head -1)
+          test -n "$IPA"
+          echo "uploading $(basename "$IPA")"
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$APP_STORE_CONNECT_KEY_ID" \
+            --apiIssuer "$APP_STORE_CONNECT_ISSUER_ID" \
+            --verbose

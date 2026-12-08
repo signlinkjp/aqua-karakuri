@@ -1,0 +1,13 @@
+{
+  "appId": "jp.signlink.AquaKarakuri",
+  "appName": "AQUA KARAKURI",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#075d86",
+    "scrollEnabled": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,58 @@
+// Versioned, append-only IDs let future question packs reference the same terms.
+const GLOSSARY_VERSION=1;
+const TERMS=[
+['water','水','Water','基本','形を変えて流れる液体。','H₂O分子からなる。温度と圧力によって氷や水蒸気にもなる。','コップの水','Liquid that flows and takes the shape of its container.','H₂O changes phase with temperature and pressure.','D1-01'],
+['surface','水面','Water surface','基本','水と空気が接するところ。','静止した液体の自由表面は、重力に対してほぼ水平になる。','コップの上の面','The boundary between water and air.','A calm free surface is nearly level under gravity.','D1-03'],
+['depth','水深','Depth','水圧','水面から下へ測った深さ。','静水圧の式では測定点から水面までの鉛直距離を使う。','プールの深さ','Distance below the water surface.','Hydrostatic pressure uses vertical depth below the free surface.','D2-02'],
+['pressure','水圧','Water pressure','水圧','水がものを押す強さ。','単位面積あたりに水が及ぼす力。静止水では深さと密度で増える。','水中の窓','Force exerted by water per unit area.','Hydrostatic pressure increases with depth and density.','D2-01'],
+['density','密度','Density','基本','同じ大きさの中にどれだけ重さがあるか。','質量を体積で割った値。温度や塩分で水の密度も変わる。','淡水と海水','Mass in a given volume.','Density is mass divided by volume and varies with temperature and salinity.','D1-04'],
+['gravity','重力','Gravity','力','ものを引き寄せる力。','物体の質量に働く重力はmg。場所によって重力加速度gが異なる。','落ちる水滴','The pull that makes objects fall.','Weight equals mass times gravitational acceleration.','D2-01'],
+['head','水頭','Water head','水流','水の持つ高さの差を表すもの。','ここでは出口と水面の鉛直高低差を水頭と呼ぶ。理想流出速度に関係する。','高いタンク','Height difference available to drive water.','Here head is the vertical distance between surface and outlet.','D4-01'],
+['flow','流量','Flow rate','水流','一定時間に通る水の量。','体積流量の単位はL/sなど。圧力とは別の量で、管やバルブの抵抗にも依存する。','蛇口から出る水','Volume of water passing each second.','Volume flow rate differs from pressure and depends on resistance.','D4-03'],
+['valve','バルブ','Valve','技術','水の通り道を開け閉めする部品。','開度を変えると流路抵抗が変わり、条件によって流量が変わる。','水道の栓','A part that opens or closes a flow path.','Valve opening affects hydraulic resistance and flow.','D4-04'],
+['tank','タンク','Tank','技術','水をためる容器。','水面の高さ、容器形、出口の位置が別々に働く。開放と密閉で条件が異なる。','屋上の給水槽','A container that stores water.','Surface height and outlet location matter; sealed tanks behave differently.','D2-02'],
+['pipe','配管','Pipe','技術','水を運ぶ管のつながり。','長さ、太さ、曲がり、弁などが流れの損失に関わる。','家の水道管','A connected path that carries water.','Length, diameter, bends and valves affect resistance.','D6-06'],
+['resistance','流路抵抗','Flow resistance','水流','水の流れにくさ。','細い管、長い管、閉じかけた弁は抵抗を増し、同じ条件では流量を減らす。','細いホース','How strongly a path opposes flow.','Long or narrow pipes and partially closed valves increase resistance.','D4-05'],
+['pump','ポンプ','Pump','技術','水に力を与えて送る機械。','外部のエネルギーを使い、水の圧力や水頭を高める。','井戸のポンプ','A machine that moves water using energy.','A pump adds head to water using external energy.','D4-10'],
+['wheel','水車','Waterwheel','技術','水の動きで回る車。','水の流れや落差のエネルギーを軸の回転に変える。回転数は負荷にも依存する。','水車小屋','A wheel driven by water.','A wheel converts water energy into rotation; speed depends on load.','D6-01'],
+['nozzle','ノズル','Nozzle','水流','水の出口の形や向きを整える部品。','出口断面、方向、圧力損失が噴流の形と流量に影響する。','ホースの先','A shaped outlet for a jet.','Outlet area, angle and losses affect the resulting jet.','D6-10'],
+['jet','噴流','Water jet','水流','勢いよく外へ出た水。','出口速度に加え、角度や出口の高さで軌道が変わる。','噴水の水','A stream of water leaving an outlet.','Its trajectory depends on speed, angle and outlet height.','D4-07'],
+['buoyancy','浮力','Buoyancy','力','水中のものを上に押す力。','押しのけた水の重さに等しい上向きの力。物体の重力と比べて浮沈を考える。','浮き輪','Upward force from water.','Buoyancy equals the weight of displaced water.','D3-01'],
+['displacement','排水体積','Displaced volume','力','ものが押しのけた水の大きさ。','水の中に入った部分の体積。浮力を決める一つの量。','船の沈んだ部分','Volume of water pushed aside.','The submerged volume determines buoyant force.','D3-02'],
+['piston','ピストン','Piston','技術','押すと中の液体へ力を伝える板。','面積が違うピストンでは力と移動距離が反比例し、理想的な仕事は保存される。','水圧の実験装置','A sliding plate that transmits force through fluid.','Area changes force and travel distance in opposite directions.','D6-07'],
+['checkvalve','逆止弁','Check valve','技術','一方向にだけ水を通す弁。','流れる向きによって開閉し、逆向きの流れを抑える。','ポンプの出口','A valve allowing one direction of flow.','It closes against reverse flow.','D4-09'],
+['branch','分岐','Branch','水流','一本の道が二つ以上に分かれること。','定常状態では入る流量と出る流量の合計が等しい。','二股の水路','A path splitting into multiple paths.','At steady state incoming flow equals the total outgoing flow.','D4-06'],
+['gauge','ゲージ圧','Gauge pressure','水圧','空気の圧力を基準にした圧力。','水面が大気に開いていれば、その水面をゼロとしてρghを求める。','水深計','Pressure relative to atmospheric pressure.','For open water, surface gauge pressure is zero.','D2-04'],
+['absolute','絶対圧','Absolute pressure','水圧','真空をゼロとした圧力。','大気圧も含む。気体の体積を比べるときには絶対圧を使う。','水中の泡','Pressure measured from vacuum.','It includes atmospheric pressure and is used for gas compression.','D2-05'],
+['siphon','サイフォン','Siphon','水流','満水の管を通って高い所を越す流れ。','管が液体で満たされ、出口側が供給水面より低いなどの条件で流れが続く。空気が入ると途切れる。','水槽の水抜き','Flow through a filled tube over a high point.','A filled tube and lower outlet can sustain flow while air breaks it.','D4-01'],
+['utube','U字管','U-tube','技術','Uの字に曲がったつながる管。','同じ液体で両端が大気に開放されると、水面がつり合う。','連通管の模型','A U-shaped connected tube.','For the same fluid open to air on both sides, levels equalize.','D2-09'],
+['dam','ダム','Dam','技術','水をためて流れを調節する設備。','流入と放流の差が貯水量を変える。実際の運用は多くの安全条件を含む。','貯水池','A structure that stores and releases water.','Storage changes with inflow minus outflow.','D6-04'],
+['gate','水門','Water gate','技術','通る水の量を調整する大きな扉。','開度と水位差などによって放流量が変わる。','用水路','A gate controlling water passage.','Opening and head difference affect discharge.','D6-03'],
+['capacity','貯水量','Stored water','技術','ためている水の体積。','一定時間の流入体積から放流体積を引くと変化が求められる。','ダムの水量','Volume of stored water.','Its change equals inflow minus outflow over time.','D6-04'],
+['air','空気','Air','基本','目に見えにくい気体。','空間を占め、押し縮められる。密閉容器では圧力に影響する。','逆さのコップ','A gas around us.','Air occupies space and can be compressed.','D1-07'],
+['bubble','気泡','Air bubble','基本','水の中にある気体の粒。','気泡の大きさは周囲の絶対圧と温度などで変わる。','水中の泡','A pocket of gas in water.','Its volume depends on absolute pressure and temperature.','D2-05'],
+['temperature','水温','Water temperature','基本','水の温かさ・冷たさ。','温度によって密度や粘度が変わる。凍結や沸騰は別の現象。','湖の水温','How warm or cold water is.','Temperature affects density and viscosity.','D1-04'],
+['viscosity','粘度','Viscosity','水流','液体のねばりによる流れにくさ。','内部の摩擦を表す量。水では温度で変わり、管の流量にも影響する。','冷たい液体','Resistance to flowing within a fluid.','Internal friction changes with temperature.','D4-05'],
+['surface-tension','表面張力','Surface tension','基本','水面が縮もうとする働き。','液体表面の分子の力で小さな表面積を保つ傾向。','丸い水滴','A tendency for water surfaces to contract.','Molecular forces favor a smaller surface area.','D1-08'],
+['capillary','毛細管現象','Capillary action','水流','細い管で水面が上がるなどの現象。','壁とのぬれや表面張力、重力がつり合って高さが決まる。','細いガラス管','Water rising in a narrow tube.','Wetting and surface tension compete with gravity.','D1-08'],
+['ballast','バラスト','Ballast','技術','重さを調整するためのもの。','潜水艇ではタンクに水や空気を出し入れして重さを調節する。','潜水艇のタンク','Weight used to adjust balance.','Submersibles change tank water or air to adjust weight.','D3-07'],
+['current','海流','Ocean current','自然','海の中を移動する大きな水の流れ。','風、密度差、地球の回転などが海水の流れに関わる。','暖流と寒流','A moving flow of seawater.','Wind, density and Earth rotation influence currents.','D5-06'],
+['light','光の減衰','Light attenuation','自然','水の中で光が少しずつ弱まること。','吸収や散乱によって光が深さとともに減る。色によって減り方も違う。','深い海の暗さ','Light weakening as it passes through water.','Absorption and scattering reduce light with depth.','D5-10'],
+['oxygen','溶存酸素','Dissolved oxygen','自然','水に溶けている酸素。','多くの魚はえらを通して水中の酸素を取り込む。','魚の呼吸','Oxygen dissolved in water.','Many fish extract dissolved oxygen through gills.','D7-01'],
+['pressure-difference','差圧','Pressure difference','水圧','二つの場所の圧力の差。','窓やハッチに働く正味の力は内外の差圧と面積から考える。','潜水艇の窓','Difference between two pressures.','Net force on a hatch depends on pressure difference and area.','D2-08'],
+['area','断面積','Cross-sectional area','基本','切った面の広さ。','流量は断面を通る平均速度と面積の積。ピストンの力にも関わる。','ホースの太さ','Area of a cross-section.','Flow rate is area times average speed.','D4-03'],
+['submersible','探査機','Submersible','技術','水中を調べるための機械。','深度に応じた水圧を受けるため、耐圧などの条件を満たす必要がある。','無人潜水艇','A machine for underwater exploration.','Its pressure rating must suit the intended depth.','D6-09'],
+['range','飛距離','Range','水流','飛び出した水が横へ届く距離。','噴流の速さ、角度、出口と着地点の高低差で変わる。','噴水の着地点','Horizontal travel distance of a jet.','Speed, angle and height difference affect range.','D4-08'],
+['discharge','放流','Discharge','技術','ためた水を外へ流すこと。','一定時間の放流量と流入量の差が貯水量を変える。','水門から下流へ','Releasing stored water.','Discharge and inflow determine storage change.','D6-03'],
+['inflow','流入','Inflow','水流','外から水が入ってくること。','単位時間の流入量を測り、放流量と比較して水量収支を考える。','雨で増える貯水池','Water entering a system.','Compare inflow rate with outflow to track storage.','D6-04'],
+['sealed','密閉','Sealed container','基本','外の空気が出入りしにくい状態。','水が出ると内部の気体圧が変わり、開放容器とは流れ方が違う。','ふた付きボトル','A container closed to air exchange.','Internal gas pressure changes as water moves.','D2-05'],
+['ship','船の浮き方','How ships float','力','船は重くても水に浮くことがある。','空洞を含む船全体の平均密度と押しのける水の量が関係する。','中空の船','A heavy ship can float.','Its overall density and displaced water matter.','D3-04'],
+['balloon','水中の風船','Underwater balloon','水圧','水中で空気を入れたやわらかい袋。','周囲の絶対圧が変わると気体の体積も変わる。膜の張力も実際には働く。','水中の気体袋','A flexible air-filled bag underwater.','Gas volume changes with absolute pressure.','D2-05'],
+['mixing','合流','Joining flows','水流','二つの水路が一つにつながること。','水が混じるかどうかは管の接続で決まる。交差してもつながらない設計もある。','川の合流地点','Two paths joining into one.','Whether flows mix depends on how pipes connect.','D4-06'],
+['turtle','ウミガメ','Sea turtle','自然','海にすむ肺呼吸の生き物。','爬虫類で、魚のえらではなく肺で呼吸するため水面に上がる。','海岸近くの海','A marine reptile that breathes air.','Sea turtles use lungs and surface to breathe.','D7-05']
+];
+const GLOSSARY=TERMS.map(([id,ja,en,category,short,detail,example,enShort,enDetail,encyclopediaId])=>({id,ja,en,category,short,detail,example,enShort,enDetail,encyclopediaId,related:[]}));
+const GLOSSARY_BY_ID=Object.fromEntries(GLOSSARY.map(t=>[t.id,t]));
+const TERM_ALIASES={pressure:['水圧','圧力'],depth:['水深','深度'],flow:['流量'],head:['水頭','高低差'],buoyancy:['浮力','浮き袋'],siphon:['サイフォン'],tank:['タンク','水槽'],pipe:['配管','管','水路','水道網','枝管'],density:['密度'],piston:['ピストン'],bubble:['気泡','泡','気体空間'],wheel:['水車'],jet:['噴流','噴水'],dam:['ダム'],gate:['水門'],valve:['バルブ'],pump:['ポンプ'],utube:['U字管'],checkvalve:['逆止弁'],branch:['分岐'],gauge:['ゲージ圧'],absolute:['絶対圧'],air:['空気'],gravity:['重力'],temperature:['水温'],current:['海流'],ballast:['バラスト'],light:['光','太陽光'],area:['断面積'],capacity:['貯水量','容量'],nozzle:['ノズル'],displacement:['排水体積'],surface:['水面'],water:['水'],resistance:['抵抗'],oxygen:['酸素'],viscosity:['粘度'],capillary:['毛細管現象'],['surface-tension']:['表面張力'],['pressure-difference']:['差圧'],submersible:['探査機','ポッド'],range:['飛距離'],discharge:['放流'],inflow:['流入'],sealed:['密閉','ボトル'],ship:['船','船形','浮く'],balloon:['風船'],mixing:['合流'],turtle:['ウミガメ']};
+// Answer-bearing concepts are redacted until the question has been solved.
+const QUESTION_TERM_LOCKS={'M01-Q08':['siphon'],'M01-Q04':['piston'],'M01-Q07':['utube'],'M02-Q04':['bubble','absolute'],'M02-Q08':['ballast'],'M03-Q02':['jet'],'M05-Q06':['buoyancy','displacement'],'M05-Q07':['capillary'],'M06-Q03':['branch'],'M06-Q04':['checkvalve'],'M06-Q09':['pump'],'M07-Q02':['buoyancy'],'M07-Q05':['air','turtle'],'M07-Q07':['buoyancy']};

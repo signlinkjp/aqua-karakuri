@@ -1,0 +1,8 @@
+# actionlint 設定
+# actionlint 1.7.7（2024年版）のラベル一覧には、GitHub が 2026-02-26 に
+# 一般提供した GitHub-hosted ランナー `macos-26` がまだ含まれていません。
+# ワークフロー側は GitHub の現行ラベル（arm64 / Xcode 26）を使うため、
+# ここで既知のラベルとして宣言して lint の誤検知だけを抑えます。
+self-hosted-runner:
+  labels:
+    - macos-26

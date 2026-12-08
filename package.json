@@ -1,0 +1,24 @@
+{
+  "name": "aqua-karakuri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AQUA KARAKURI 🩵 — 水で遊ぶ。水を学ぶ。水を操る。物理で解く水のパズル70問（Capacitor / iOS）",
+  "license": "UNLICENSED",
+  "scripts": {
+    "www": "node tools/make-www.mjs",
+    "test": "node test.js && node no003-test.js && node builder-test.js && node tests/no004.test.cjs && node tests/no005.test.cjs",
+    "ios:sync": "node tools/make-www.mjs && npx cap sync ios",
+    "ios:open": "npx cap open ios",
+    "serve": "python3 -m http.server 8080 --directory www"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.2",
+    "@capacitor/ios": "8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

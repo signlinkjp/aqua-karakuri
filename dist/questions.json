@@ -1,0 +1,2863 @@
+{
+  "title": "みずのからくりラボ",
+  "version": "0.2.0-prototype",
+  "modelNote": "教育用の理想化・近似モデルです。実際の潜水・ダム・圧力装置の安全判断には使用しないでください。",
+  "modes": [
+    {
+      "id": "M01",
+      "name": "からくり研究所",
+      "icon": "🔧",
+      "questions": [
+        {
+          "id": "M01-Q01",
+          "number": 1,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "止まった水車",
+          "prompt": "水車と出口の位置は固定。水車をもっと速く回すには？（バルブは同じ開度）",
+          "options": [
+            "水面を下げる",
+            "タンクの水面を上げる",
+            "水槽の色を変える"
+          ],
+          "correctIndex": 1,
+          "answer": "タンクの水面を上げる",
+          "hints": [
+            "出口より上の水に注目。",
+            "水面と出口の高低差を増やそう。"
+          ],
+          "explanation": "高低差が増すと出口の圧力差と噴出速度が増す。水車への当たり方が同じなら回転を強められる。",
+          "gameplay": "水位スライダーで水車回転を比較",
+          "en": {
+            "title": "Stopped waterwheel",
+            "prompt": "How can you speed up a waterwheel if the valve and outlet stay fixed?",
+            "options": [
+              "Lower water level",
+              "Raise water level",
+              "Change tank color"
+            ],
+            "hints": [
+              "The head above the outlet matters."
+            ],
+            "explanation": "Greater head increases ideal jet speed and can drive the wheel faster.",
+            "answer": "Raise water level"
+          },
+          "scene": "wheel",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "水位スライダーで水車回転を比較"
+        },
+        {
+          "id": "M01-Q02",
+          "number": 2,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "双子のタンク",
+          "prompt": "幅の違う開放タンク2つ。水面と出口の高さが同じとき、閉じた出口の水圧は？",
+          "options": [
+            "幅の狭い方が大きい",
+            "幅の広い方が大きい",
+            "どちらも同じ"
+          ],
+          "correctIndex": 2,
+          "answer": "どちらも同じ",
+          "hints": [
+            "水の量と水深は別だよ。",
+            "出口から水面までの高さは同じ。"
+          ],
+          "explanation": "静水圧は水深と密度で決まり、容器の幅では決まらない。",
+          "gameplay": "異なる形の容器を切り替え圧力計を比較",
+          "en": {
+            "title": "Twin tanks",
+            "prompt": "Two open tanks of different widths have equal water levels and outlet heights. Compare pressure at closed outlets.",
+            "options": [
+              "Narrow tank",
+              "Wide tank",
+              "Equal"
+            ],
+            "hints": [
+              "Compare depth, not volume."
+            ],
+            "explanation": "Hydrostatic pressure depends on density and depth, not tank width.",
+            "answer": "Equal"
+          },
+          "scene": "tanks",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "異なる形の容器を切り替え圧力計を比較"
+        },
+        {
+          "id": "M01-Q03",
+          "number": 3,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "バケツを満たせ",
+          "prompt": "同じ水位を保ったタンクから同じ太さの管で水を出す。短時間で多く集めるには？",
+          "options": [
+            "バルブを大きく開く",
+            "バルブを閉じる",
+            "バルブを少しだけ開く"
+          ],
+          "correctIndex": 0,
+          "answer": "バルブを大きく開く",
+          "hints": [
+            "流れをせき止める部品は何かな。",
+            "開口が広ければ抵抗を減らせる。"
+          ],
+          "explanation": "同じ圧力差ならバルブを大きく開くと一般に流量が増える。",
+          "gameplay": "バルブ操作と一定時間の集水量",
+          "en": {
+            "title": "Fill the bucket",
+            "prompt": "With constant water level and the same pipe, how can you collect more water in a short time?",
+            "options": [
+              "Open valve wider",
+              "Close valve",
+              "Open valve slightly"
+            ],
+            "hints": [
+              "Reduce resistance."
+            ],
+            "explanation": "A wider valve opening generally increases flow at fixed pressure difference.",
+            "answer": "Open valve wider"
+          },
+          "scene": "valve",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "バルブ操作と一定時間の集水量"
+        },
+        {
+          "id": "M01-Q04",
+          "number": 4,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "水のエレベーター",
+          "prompt": "小さいピストンの面積2cm²、大きいピストン8cm²。小さい方に10Nを加えたとき、理想的な出力は？",
+          "options": [
+            "10N",
+            "5N",
+            "40N"
+          ],
+          "correctIndex": 2,
+          "answer": "40N",
+          "hints": [
+            "密閉した水は圧力を伝える。",
+            "面積は4倍。"
+          ],
+          "explanation": "パスカルの原理で圧力が伝わり、力は面積に比例する。大きな側の移動距離は小さくなる。",
+          "gameplay": "油圧ならぬ水圧ピストンの面積選択",
+          "en": {
+            "title": "Water elevator",
+            "prompt": "A 2 cm² piston receives 10 N. What ideal force acts on an 8 cm² piston?",
+            "options": [
+              "10 N",
+              "5 N",
+              "40 N"
+            ],
+            "hints": [
+              "The area ratio is four."
+            ],
+            "explanation": "Pascal's principle transmits pressure. Force scales with area, while travel decreases.",
+            "answer": "40 N"
+          },
+          "scene": "piston",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "油圧ならぬ水圧ピストンの面積選択"
+        },
+        {
+          "id": "M01-Q05",
+          "number": 5,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "坂の上の花畑",
+          "prompt": "開放タンクの水面は高さ2m、花畑の出口は3m。ポンプなしで連続給水したい。",
+          "options": [
+            "タンクの水面を3mより高くする",
+            "管を長くするだけ",
+            "管を赤色にする"
+          ],
+          "correctIndex": 0,
+          "answer": "タンクの水面を3mより高くする",
+          "hints": [
+            "水はどこまで自然に上がる？",
+            "供給側水面より低い出口を作る。"
+          ],
+          "explanation": "重力だけで持続的に流すには供給側の水面が受け側の出口より高い必要がある。",
+          "gameplay": "タンクの台を移動して給水",
+          "en": {
+            "title": "Flowers uphill",
+            "prompt": "An open tank has water level 2 m; the flower outlet is 3 m high. Supply water continuously without a pump.",
+            "options": [
+              "Raise water level above 3 m",
+              "Only lengthen pipe",
+              "Paint pipe red"
+            ],
+            "hints": [
+              "The outlet must be below the supply surface."
+            ],
+            "explanation": "Sustained gravity flow requires the supply surface to be higher than the outlet.",
+            "answer": "Raise water level above 3 m"
+          },
+          "scene": "hill",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "タンクの台を移動して給水"
+        },
+        {
+          "id": "M01-Q06",
+          "number": 6,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "二股の水路",
+          "prompt": "同じ高さの出口を持つ同じ形の管2本。片方だけバルブを半開にした。多く流れるのは？",
+          "options": [
+            "全開の側",
+            "半開の側",
+            "必ず同量"
+          ],
+          "correctIndex": 0,
+          "answer": "全開の側",
+          "hints": [
+            "流れにくさの違いを探そう。",
+            "全開の側は抵抗が小さい。"
+          ],
+          "explanation": "分岐の条件が同じなら抵抗の小さい側に多く流れる。",
+          "gameplay": "分岐バルブ2本を操作して流量表示",
+          "en": {
+            "title": "Forked waterway",
+            "prompt": "Two identical branches have outlets at equal heights. One valve is half open. Which flows more?",
+            "options": [
+              "Fully open branch",
+              "Half-open branch",
+              "Always equal"
+            ],
+            "hints": [
+              "Compare resistance."
+            ],
+            "explanation": "Under equal branch conditions, lower resistance allows more flow.",
+            "answer": "Fully open branch"
+          },
+          "scene": "branch",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "分岐バルブ2本を操作して流量表示"
+        },
+        {
+          "id": "M01-Q07",
+          "number": 7,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "透明なU字管",
+          "prompt": "左右がつながった開放U字管。左の水面を右より高くしてから手を離すと？",
+          "options": [
+            "右だけ空になる",
+            "左だけ上昇し続ける",
+            "左右の水面が同じ高さに近づく"
+          ],
+          "correctIndex": 2,
+          "answer": "左右の水面が同じ高さに近づく",
+          "hints": [
+            "底でつながっているよ。",
+            "同じ高さで圧力がつり合う。"
+          ],
+          "explanation": "同じ液体で両端が大気開放なら、静止時に連通容器の水面は等しい。",
+          "gameplay": "左右に注水して平衡を観察",
+          "en": {
+            "title": "Transparent U-tube",
+            "prompt": "Connected open U-tube: the left surface starts higher. What happens when released?",
+            "options": [
+              "Right side empties",
+              "Left keeps rising",
+              "Both levels approach equality"
+            ],
+            "hints": [
+              "Pressure balances at the same height."
+            ],
+            "explanation": "Connected open vessels with the same liquid settle at equal water levels.",
+            "answer": "Both levels approach equality"
+          },
+          "scene": "utube",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "左右に注水して平衡を観察"
+        },
+        {
+          "id": "M01-Q08",
+          "number": 8,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "虹の水道橋",
+          "prompt": "タンク水面3m、出口1m。管は一度4mまで上がる。ポンプなしでサイフォンを始める条件は？",
+          "options": [
+            "空の管のまま待つ",
+            "出口を水面より高くする",
+            "管を水で満たし空気が入らないようにする"
+          ],
+          "correctIndex": 2,
+          "answer": "管を水で満たし空気が入らないようにする",
+          "hints": [
+            "管の中の空気が邪魔をする。",
+            "出口は水面より低いままにしよう。"
+          ],
+          "explanation": "水で満たされた連続した管なら低い出口へサイフォン流が起きる。この高さでは大気圧の制限内とする。",
+          "gameplay": "管の充水・出口高さ・開始操作",
+          "en": {
+            "title": "Rainbow aqueduct",
+            "prompt": "Tank surface 3 m, outlet 1 m, pipe crest 4 m. How do you start a siphon without a pump?",
+            "options": [
+              "Wait with empty pipe",
+              "Raise outlet above surface",
+              "Fill pipe and exclude air"
+            ],
+            "hints": [
+              "Keep a continuous water column and a low outlet."
+            ],
+            "explanation": "A primed siphon can flow to a lower outlet within atmospheric pressure limits.",
+            "answer": "Fill pipe and exclude air"
+          },
+          "scene": "siphon",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "管の充水・出口高さ・開始操作"
+        },
+        {
+          "id": "M01-Q09",
+          "number": 9,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "同時に回せ！",
+          "prompt": "一定水頭の供給から2台の水車へ同じ流量を送りたい。出口高さと管形状は同一。",
+          "options": [
+            "片方の管だけ細くする",
+            "両方のバルブを同じ開度にする",
+            "片方だけ閉じる"
+          ],
+          "correctIndex": 1,
+          "answer": "両方のバルブを同じ開度にする",
+          "hints": [
+            "2本の条件をそろえよう。",
+            "抵抗が同じなら流量も同じ。"
+          ],
+          "explanation": "対称な分岐では同じ圧力差と抵抗で流量が等しくなる。供給能力は十分とする。",
+          "gameplay": "2本の流量メーターを均衡させる",
+          "en": {
+            "title": "Spin together",
+            "prompt": "Two identical waterwheel branches at equal outlet heights need equal flow from a fixed-head supply.",
+            "options": [
+              "Narrow just one pipe",
+              "Set both valves equally",
+              "Close one valve"
+            ],
+            "hints": [
+              "Match the branch conditions."
+            ],
+            "explanation": "Equal head and resistance give equal flow in symmetric branches.",
+            "answer": "Set both valves equally"
+          },
+          "scene": "wheelpair",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "2本の流量メーターを均衡させる"
+        },
+        {
+          "id": "M01-Q10",
+          "number": 10,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "漏水ゼロの工場",
+          "prompt": "流量計が入口12L/分、出口8L/分。定常状態で水の貯留はなく漏れが1か所。漏水量は？",
+          "options": [
+            "8L/分",
+            "4L/分",
+            "20L/分"
+          ],
+          "correctIndex": 1,
+          "answer": "4L/分",
+          "hints": [
+            "入る水はどこへ行った？",
+            "入口から出口を引こう。"
+          ],
+          "explanation": "質量保存により定常時の流入は流出と漏水の合計に等しい。",
+          "gameplay": "漏れ候補のバルブを閉じて収支を回復",
+          "en": {
+            "title": "Leak-free factory",
+            "prompt": "Inflow 12 L/min, outflow 8 L/min, steady storage, one leak. Leak rate?",
+            "options": [
+              "8 L/min",
+              "4 L/min",
+              "20 L/min"
+            ],
+            "hints": [
+              "Subtract outflow from inflow."
+            ],
+            "explanation": "Conservation of mass gives inflow = outflow + leakage.",
+            "answer": "4 L/min"
+          },
+          "scene": "leak",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "漏れ候補のバルブを閉じて収支を回復"
+        }
+      ],
+      "enName": "Waterworks Lab"
+    },
+    {
+      "id": "M02",
+      "name": "深海レスキュー",
+      "icon": "🤿",
+      "questions": [
+        {
+          "id": "M02-Q01",
+          "number": 1,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "浅瀬の宝箱",
+          "prompt": "水面から5mと15mに宝箱。水による圧力が小さい方から回収したい。",
+          "options": [
+            "同じ",
+            "15mの宝箱",
+            "5mの宝箱"
+          ],
+          "correctIndex": 2,
+          "answer": "5mの宝箱",
+          "hints": [
+            "深さを比べよう。",
+            "水面に近い方を選ぼう。"
+          ],
+          "explanation": "静水圧の増加分は深さに比例する。",
+          "gameplay": "潜航先をタップして圧力計を確認",
+          "en": {
+            "title": "Shallow treasure",
+            "prompt": "Treasures at depths 5 m and 15 m. Which has less water pressure?",
+            "options": [
+              "Equal",
+              "15 m",
+              "5 m"
+            ],
+            "hints": [
+              "Pressure rises with depth."
+            ],
+            "explanation": "Hydrostatic gauge pressure increases in proportion to depth.",
+            "answer": "5 m"
+          },
+          "scene": "sub",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "潜航先をタップして圧力計を確認"
+        },
+        {
+          "id": "M02-Q02",
+          "number": 2,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "潜水艇の窓",
+          "prompt": "水深20m。水のゲージ圧を10kPa/mと近似する。最小の合格耐圧（差圧）は？",
+          "options": [
+            "200kPa",
+            "100kPa",
+            "20kPa"
+          ],
+          "correctIndex": 0,
+          "answer": "200kPa",
+          "hints": [
+            "1m深くなるごとに10kPa。",
+            "20×10を計算しよう。"
+          ],
+          "explanation": "教材モデルで水による圧力差は200kPa。実際の設計には安全率が必要。",
+          "gameplay": "耐圧窓パーツを選択",
+          "en": {
+            "title": "Submarine window",
+            "prompt": "At 20 m, use 10 kPa/m for gauge pressure. Minimum differential pressure rating?",
+            "options": [
+              "200 kPa",
+              "100 kPa",
+              "20 kPa"
+            ],
+            "hints": [
+              "Multiply depth by 10."
+            ],
+            "explanation": "The model gives 200 kPa. Real engineering needs safety margins.",
+            "answer": "200 kPa"
+          },
+          "scene": "sub",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "耐圧窓パーツを選択"
+        },
+        {
+          "id": "M02-Q03",
+          "number": 3,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "横向きの救助",
+          "prompt": "同じ水深30mにある左右2つの救助地点。水圧はどちらが大きい？",
+          "options": [
+            "左",
+            "右",
+            "同じ"
+          ],
+          "correctIndex": 2,
+          "answer": "同じ",
+          "hints": [
+            "左右の距離より深さを見よう。",
+            "同じ液体の同じ水深。"
+          ],
+          "explanation": "静止した水の圧力は同じ水深では等しい。",
+          "gameplay": "潜水艇を水平移動して圧力比較",
+          "en": {
+            "title": "Sideways rescue",
+            "prompt": "Two rescue points are both 30 m deep. Which has higher water pressure?",
+            "options": [
+              "Left",
+              "Right",
+              "Equal"
+            ],
+            "hints": [
+              "Compare depth."
+            ],
+            "explanation": "Static water pressure is equal at equal depths.",
+            "answer": "Equal"
+          },
+          "scene": "pressure",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "潜水艇を水平移動して圧力比較"
+        },
+        {
+          "id": "M02-Q04",
+          "number": 4,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "深海の気泡",
+          "prompt": "深海で発生した柔らかい空気の泡が浮上する。温度一定・気体量一定ならどうなる？",
+          "options": [
+            "必ず変わらない",
+            "大きくなる",
+            "小さくなる"
+          ],
+          "correctIndex": 1,
+          "answer": "大きくなる",
+          "hints": [
+            "浅い場所ほど外圧が小さい。",
+            "気体は圧力が下がると膨張する。"
+          ],
+          "explanation": "ボイルの法則により気体の体積は絶対圧に反比例する。",
+          "gameplay": "深度を動かし泡の大きさを観察",
+          "en": {
+            "title": "Deep-sea bubble",
+            "prompt": "A flexible air bubble rises at constant temperature and gas amount. What happens?",
+            "options": [
+              "Always unchanged",
+              "Grows",
+              "Shrinks"
+            ],
+            "hints": [
+              "Absolute pressure decreases upward."
+            ],
+            "explanation": "Boyle's law makes gas volume inversely proportional to absolute pressure.",
+            "answer": "Grows"
+          },
+          "scene": "bubble",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "深度を動かし泡の大きさを観察"
+        },
+        {
+          "id": "M02-Q05",
+          "number": 5,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "安全な救出ルート",
+          "prompt": "耐圧差圧600kPaの無人艇。水圧を10kPa/mとして最大深度50mを守りたい。",
+          "options": [
+            "40mを通る経路",
+            "90mを通る経路",
+            "70mを通る経路"
+          ],
+          "correctIndex": 0,
+          "answer": "40mを通る経路",
+          "hints": [
+            "一番深い地点を確認。",
+            "耐圧だけでなく指定深度の上限も守る。"
+          ],
+          "explanation": "経路上の最大水深が制約内である必要がある。",
+          "gameplay": "深度グラフ付き経路選択",
+          "en": {
+            "title": "Safe rescue route",
+            "prompt": "An unmanned craft has a 600 kPa differential rating. Keep depth at or below 50 m.",
+            "options": [
+              "Route via 40 m",
+              "Route via 90 m",
+              "Route via 70 m"
+            ],
+            "hints": [
+              "Check the deepest point."
+            ],
+            "explanation": "The maximum depth along the route must meet the constraint.",
+            "answer": "Route via 40 m"
+          },
+          "scene": "route",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "深度グラフ付き経路選択"
+        },
+        {
+          "id": "M02-Q06",
+          "number": 6,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "湖と海のミッション",
+          "prompt": "同じ20mの深さで、淡水とそれより密度の高い海水。水による圧力は？",
+          "options": [
+            "淡水の方が大きい",
+            "必ず同じ",
+            "海水の方が大きい"
+          ],
+          "correctIndex": 2,
+          "answer": "海水の方が大きい",
+          "hints": [
+            "水の重さの違いに注目。",
+            "密度が大きいほど同じ水深の圧力は大きい。"
+          ],
+          "explanation": "P=ρgh なので水深が等しい場合、密度が高い海水のゲージ圧が高い。",
+          "gameplay": "水域を切り替えてメーター比較",
+          "en": {
+            "title": "Lake and ocean",
+            "prompt": "Fresh water and denser seawater, both at 20 m. Which has higher gauge pressure?",
+            "options": [
+              "Fresh water",
+              "Always equal",
+              "Seawater"
+            ],
+            "hints": [
+              "Density matters."
+            ],
+            "explanation": "P = ρgh: denser water gives higher gauge pressure at equal depth.",
+            "answer": "Seawater"
+          },
+          "scene": "density",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "水域を切り替えてメーター比較"
+        },
+        {
+          "id": "M02-Q07",
+          "number": 7,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "深海のハッチ",
+          "prompt": "内外の圧力差が同じ。ハッチ面積を2倍にすると水による合力は？",
+          "options": [
+            "半分",
+            "2倍",
+            "変わらない"
+          ],
+          "correctIndex": 1,
+          "answer": "2倍",
+          "hints": [
+            "圧力は面積あたりの力。",
+            "力＝差圧×面積。"
+          ],
+          "explanation": "同じ差圧ならハッチにかかる合力は面積に比例する。",
+          "gameplay": "ハッチ面積パーツ選択",
+          "en": {
+            "title": "Deep-sea hatch",
+            "prompt": "At the same pressure difference, double the hatch area. What happens to force?",
+            "options": [
+              "Halves",
+              "Doubles",
+              "Unchanged"
+            ],
+            "hints": [
+              "Force equals pressure difference times area."
+            ],
+            "explanation": "Net pressure force is proportional to area for the same uniform pressure difference.",
+            "answer": "Doubles"
+          },
+          "scene": "hatch",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "ハッチ面積パーツ選択"
+        },
+        {
+          "id": "M02-Q08",
+          "number": 8,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "浮上する救助ポッド",
+          "prompt": "密閉した硬いポッドの外形体積は一定。水中で上向きに動きやすくしたい。",
+          "options": [
+            "色を濃くする",
+            "バラストのおもりを減らす",
+            "おもりを増やす"
+          ],
+          "correctIndex": 1,
+          "answer": "バラストのおもりを減らす",
+          "hints": [
+            "浮力と重力を比べよう。",
+            "体積一定なら浮力は変わらない。"
+          ],
+          "explanation": "同じ水中で押しのける体積が一定なら浮力は一定。質量を減らせば重力が小さくなる。",
+          "gameplay": "バラスト操作と上下移動",
+          "en": {
+            "title": "Rising rescue pod",
+            "prompt": "A rigid sealed pod has fixed external volume. How can it rise more easily?",
+            "options": [
+              "Darken its color",
+              "Remove ballast",
+              "Add ballast"
+            ],
+            "hints": [
+              "Reduce weight."
+            ],
+            "explanation": "With fixed displaced volume, buoyancy stays constant; less mass means less weight.",
+            "answer": "Remove ballast"
+          },
+          "scene": "pod",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "バラスト操作と上下移動"
+        },
+        {
+          "id": "M02-Q09",
+          "number": 9,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "深海研究基地",
+          "prompt": "深度80m、ゲージ圧800kPa、大気圧100kPa。艇内が100kPaなら外と内の差圧は？",
+          "options": [
+            "900kPa",
+            "800kPa",
+            "700kPa"
+          ],
+          "correctIndex": 1,
+          "answer": "800kPa",
+          "hints": [
+            "外の絶対圧を先に計算。",
+            "900−100。"
+          ],
+          "explanation": "外の絶対圧は900kPa、内は100kPaなので差圧800kPa。",
+          "gameplay": "絶対圧・内圧・差圧メーターを組み合わせる",
+          "en": {
+            "title": "Deep-sea base",
+            "prompt": "At 80 m: gauge pressure 800 kPa, atmosphere 100 kPa, interior 100 kPa. Pressure difference?",
+            "options": [
+              "900 kPa",
+              "800 kPa",
+              "700 kPa"
+            ],
+            "hints": [
+              "Subtract interior from exterior absolute pressure."
+            ],
+            "explanation": "Exterior absolute pressure is 900 kPa, so the difference is 800 kPa.",
+            "answer": "800 kPa"
+          },
+          "scene": "pressure",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "絶対圧・内圧・差圧メーターを組み合わせる"
+        },
+        {
+          "id": "M02-Q10",
+          "number": 10,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "最後の救助",
+          "prompt": "無人艇の許容差圧1000kPa、教材の余裕20%を加えた必要耐圧を用いる。水深90m・75m・95mの経路のうち合格は？",
+          "options": [
+            "95m経路",
+            "75m経路",
+            "90m経路"
+          ],
+          "correctIndex": 1,
+          "answer": "75m経路",
+          "hints": [
+            "必要耐圧＝水深×10×1.2。",
+            "75mなら900kPa。"
+          ],
+          "explanation": "75m経路のみ必要耐圧が1000kPa以下。これは教材の独自条件で実際の潜水基準ではない。",
+          "gameplay": "経路と安全余裕の計算",
+          "en": {
+            "title": "Final rescue",
+            "prompt": "Rating 1000 kPa, required pressure includes a 20% classroom margin. Depths 90, 75, 95 m at 10 kPa/m. Which route qualifies?",
+            "options": [
+              "95 m",
+              "75 m",
+              "90 m"
+            ],
+            "hints": [
+              "Multiply depth by 12."
+            ],
+            "explanation": "Only 75 m needs no more than 1000 kPa. This is not a real diving standard.",
+            "answer": "75 m"
+          },
+          "scene": "route",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "経路と安全余裕の計算"
+        }
+      ],
+      "enName": "Deep Sea Rescue"
+    },
+    {
+      "id": "M03",
+      "name": "噴水アート職人",
+      "icon": "⛲",
+      "questions": [
+        {
+          "id": "M03-Q01",
+          "number": 1,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "空へジャンプ",
+          "prompt": "垂直に出る噴水を今より高くしたい。出口位置と形はそのまま、開放タンクで操作する。",
+          "options": [
+            "タンク水面を上げる",
+            "水面を出口と同じにする",
+            "水面を下げる"
+          ],
+          "correctIndex": 0,
+          "answer": "タンク水面を上げる",
+          "hints": [
+            "水面と出口の差に注目。",
+            "高低差が大きいほど理想噴出速度が大きい。"
+          ],
+          "explanation": "噴流速度が増すと垂直噴流の到達高さが増す。",
+          "gameplay": "水位スライダーと噴水高さ",
+          "en": {
+            "title": "Jump to the sky",
+            "prompt": "Make a vertical fountain higher with the same outlet in an open tank.",
+            "options": [
+              "Raise water surface",
+              "Lower surface to outlet",
+              "Lower surface"
+            ],
+            "hints": [
+              "Increase head."
+            ],
+            "explanation": "Greater jet speed increases vertical reach.",
+            "answer": "Raise water surface"
+          },
+          "scene": "vertical",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "水位スライダーと噴水高さ"
+        },
+        {
+          "id": "M03-Q02",
+          "number": 2,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "水のアーチ",
+          "prompt": "同じ噴出速度で同じ高さの出口と着地点。空気抵抗を無視し最も遠くへ飛ばす角度は？",
+          "options": [
+            "45°",
+            "90°",
+            "0°"
+          ],
+          "correctIndex": 0,
+          "answer": "45°",
+          "hints": [
+            "真上だと遠くには行かない。",
+            "横と上の速度をバランスよく。"
+          ],
+          "explanation": "等しい高さの放物運動では45°で水平飛距離が最大になる。",
+          "gameplay": "角度ダイヤルと軌道表示",
+          "en": {
+            "title": "Water arch",
+            "prompt": "Same launch speed, same launch and landing height, no drag. Which angle gives maximum range?",
+            "options": [
+              "45°",
+              "90°",
+              "0°"
+            ],
+            "hints": [
+              "Balance vertical and horizontal speed."
+            ],
+            "explanation": "Ideal projectile range is greatest at 45° for equal heights.",
+            "answer": "45°"
+          },
+          "scene": "arc",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "角度ダイヤルと軌道表示"
+        },
+        {
+          "id": "M03-Q03",
+          "number": 3,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "左右対称のショー",
+          "prompt": "同じ高さの2本の噴水を左右対称にしたい。",
+          "options": [
+            "片方だけ速度を2倍にする",
+            "片方を真上にする",
+            "速度をそろえ、角度を左右鏡映にする"
+          ],
+          "correctIndex": 2,
+          "answer": "速度をそろえ、角度を左右鏡映にする",
+          "hints": [
+            "鏡に映った形を想像。",
+            "速さも角度も対応させる。"
+          ],
+          "explanation": "同じ初速と鏡映角なら空気抵抗を無視した軌道も鏡映対称になる。",
+          "gameplay": "2本の角度・速度調整",
+          "en": {
+            "title": "Mirror show",
+            "prompt": "Make two fountains at equal heights mirror each other.",
+            "options": [
+              "Double one speed",
+              "Point one straight up",
+              "Match speed and mirror angles"
+            ],
+            "hints": [
+              "Make the launch conditions symmetric."
+            ],
+            "explanation": "Equal speeds and mirrored angles produce mirrored ideal trajectories.",
+            "answer": "Match speed and mirror angles"
+          },
+          "scene": "mirror",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "2本の角度・速度調整"
+        },
+        {
+          "id": "M03-Q04",
+          "number": 4,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "低いトンネル",
+          "prompt": "同じ初速の噴水を角度30°・60°・90°から選ぶ。最高点が一番低いのは？",
+          "options": [
+            "60°",
+            "90°",
+            "30°"
+          ],
+          "correctIndex": 2,
+          "answer": "30°",
+          "hints": [
+            "上向きの速度が小さいほど低い。",
+            "30°が最も水平に近い。"
+          ],
+          "explanation": "最高点の上昇高さは初速の鉛直成分の2乗に比例する。",
+          "gameplay": "軌道の最高点と天井判定",
+          "en": {
+            "title": "Low tunnel",
+            "prompt": "Same launch speed: choose 30°, 60° or 90° for the lowest apex.",
+            "options": [
+              "60°",
+              "90°",
+              "30°"
+            ],
+            "hints": [
+              "Smaller vertical speed means lower height."
+            ],
+            "explanation": "Rise height depends on squared vertical speed.",
+            "answer": "30°"
+          },
+          "scene": "arc",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "軌道の最高点と天井判定"
+        },
+        {
+          "id": "M03-Q05",
+          "number": 5,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "同じ飛距離の双子",
+          "prompt": "同じ初速で同じ高さに着地。30°と同じ水平飛距離を持つ角度は？",
+          "options": [
+            "90°",
+            "45°",
+            "60°"
+          ],
+          "correctIndex": 2,
+          "answer": "60°",
+          "hints": [
+            "飛距離はsin(2θ)に比例。",
+            "30°と足して90°になる角度。"
+          ],
+          "explanation": "理想放物運動では補角ではなく余角の組（30°と60°）の飛距離が同じ。",
+          "gameplay": "二つの軌道を重ねる",
+          "en": {
+            "title": "Twin ranges",
+            "prompt": "Same speed and landing height. Which angle matches the range of 30°?",
+            "options": [
+              "90°",
+              "45°",
+              "60°"
+            ],
+            "hints": [
+              "Angles sum to 90°."
+            ],
+            "explanation": "Complementary angles give equal ideal ranges.",
+            "answer": "60°"
+          },
+          "scene": "arc",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "二つの軌道を重ねる"
+        },
+        {
+          "id": "M03-Q06",
+          "number": 6,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "水面の秘密",
+          "prompt": "開放タンク水面2m、出口は0.5mと1m。どちらの出口の理想噴出速度が大きい？",
+          "options": [
+            "同じ",
+            "0.5mの出口",
+            "1mの出口"
+          ],
+          "correctIndex": 1,
+          "answer": "0.5mの出口",
+          "hints": [
+            "水面から穴までの深さ。",
+            "低い出口ほど高低差が大きい。"
+          ],
+          "explanation": "v≈√(2gh)で高低差が大きい方が速い。ただし飛距離は出口の高さにも依存する。",
+          "gameplay": "ノズルの位置選択と速度比較",
+          "en": {
+            "title": "Water level secret",
+            "prompt": "Surface 2 m, outlets at 0.5 m and 1 m. Which ideal jet is faster?",
+            "options": [
+              "Equal",
+              "0.5 m outlet",
+              "1 m outlet"
+            ],
+            "hints": [
+              "Compare head above each outlet."
+            ],
+            "explanation": "v ≈ √(2gh): greater head gives higher speed, not necessarily greater range.",
+            "answer": "0.5 m outlet"
+          },
+          "scene": "holes",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "ノズルの位置選択と速度比較"
+        },
+        {
+          "id": "M03-Q07",
+          "number": 7,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "節水噴水",
+          "prompt": "同じ水頭を保ち、同形状の噴出口で断面積を半分にする。理想モデルの流量は？",
+          "options": [
+            "約半分",
+            "約2倍",
+            "必ず同じ"
+          ],
+          "correctIndex": 0,
+          "answer": "約半分",
+          "hints": [
+            "流量は断面積×速度。",
+            "同じ水頭なら理想速度は同じ。"
+          ],
+          "explanation": "理想モデルでは同じ水頭の噴出速度が同じなので断面積半分で流量も半分。実際は損失も影響する。",
+          "gameplay": "ノズル交換・水使用量表示",
+          "en": {
+            "title": "Water-saving fountain",
+            "prompt": "At fixed head and similar outlet shape, halve the outlet area. Ideal flow?",
+            "options": [
+              "About half",
+              "About double",
+              "Always equal"
+            ],
+            "hints": [
+              "Flow = area × speed."
+            ],
+            "explanation": "Ideal speed is unchanged at fixed head; half the area gives half the flow.",
+            "answer": "About half"
+          },
+          "scene": "nozzle",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "ノズル交換・水使用量表示"
+        },
+        {
+          "id": "M03-Q08",
+          "number": 8,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "地面の的をねらえ",
+          "prompt": "水平に噴出する出口。水面は地面から2m、出口は0.5m・1m・1.5m。地面まで最も遠く届くのは？",
+          "options": [
+            "0.5m",
+            "1.5m",
+            "1m"
+          ],
+          "correctIndex": 2,
+          "answer": "1m",
+          "hints": [
+            "速さだけでなく落下時間も大切。",
+            "出口の高さと水面までの深さの積を最大に。"
+          ],
+          "explanation": "理想モデルの飛距離は2√(出口高さ×水面との差)。中央の1mが最大。",
+          "gameplay": "穴位置を選択して着地点を描画",
+          "en": {
+            "title": "Hit the ground target",
+            "prompt": "Horizontal jets from heights 0.5, 1, 1.5 m; tank surface 2 m. Which travels farthest before hitting ground?",
+            "options": [
+              "0.5 m",
+              "1.5 m",
+              "1 m"
+            ],
+            "hints": [
+              "Balance speed and falling time."
+            ],
+            "explanation": "Ideal range is 2√(outlet height × head). The midpoint maximizes it.",
+            "answer": "1 m"
+          },
+          "scene": "ground",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "穴位置を選択して着地点を描画"
+        },
+        {
+          "id": "M03-Q09",
+          "number": 9,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "二段の噴水",
+          "prompt": "開放タンクの水面3m。損失なしで垂直噴射する出口高さ1mと2m。地面基準の最高点は？",
+          "options": [
+            "2mの出口が必ず高い",
+            "1mの出口が必ず高い",
+            "両方とも約3m"
+          ],
+          "correctIndex": 2,
+          "answer": "両方とも約3m",
+          "hints": [
+            "低い出口ほど速く出る。",
+            "高さ＋速度による上昇高さを足そう。"
+          ],
+          "explanation": "理想的には位置エネルギーと運動エネルギーが交換され、どちらも元の水面高さまで届く。",
+          "gameplay": "異なる高さの垂直ノズル比較",
+          "en": {
+            "title": "Two-level fountain",
+            "prompt": "Tank surface 3 m. Vertical jets from 1 m and 2 m, no losses. Highest points above ground?",
+            "options": [
+              "2 m outlet always higher",
+              "1 m outlet always higher",
+              "Both about 3 m"
+            ],
+            "hints": [
+              "Energy is conserved."
+            ],
+            "explanation": "Ideally both jets rise to the original water surface height.",
+            "answer": "Both about 3 m"
+          },
+          "scene": "vertical2",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "異なる高さの垂直ノズル比較"
+        },
+        {
+          "id": "M03-Q10",
+          "number": 10,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "節水アート大会",
+          "prompt": "2本の噴水で必要な合計流量は6L/分以上、上限8L/分。左右同じ流量にしたい。",
+          "options": [
+            "6＋2L/分",
+            "4＋4L/分",
+            "5＋5L/分"
+          ],
+          "correctIndex": 1,
+          "answer": "4＋4L/分",
+          "hints": [
+            "左右対称と節水の両方を満たそう。",
+            "合計と左右の差を確認。"
+          ],
+          "explanation": "4＋4は合計8で左右も等しい。制約を同時に満たす設計。",
+          "gameplay": "左右流量・予算・対称性の複合判定",
+          "en": {
+            "title": "Water-saving art contest",
+            "prompt": "Two equal-flow fountains must total 6–8 L/min. Which works?",
+            "options": [
+              "6 + 2",
+              "4 + 4",
+              "5 + 5"
+            ],
+            "hints": [
+              "Check equality and total."
+            ],
+            "explanation": "4 + 4 meets both requirements.",
+            "answer": "4 + 4"
+          },
+          "scene": "mirror",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "左右流量・予算・対称性の複合判定"
+        }
+      ],
+      "enName": "Fountain Artist"
+    },
+    {
+      "id": "M04",
+      "name": "ダムを守れ！",
+      "icon": "🏞️",
+      "questions": [
+        {
+          "id": "M04-Q01",
+          "number": 1,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "雨が降ってきた",
+          "prompt": "流入10L/s、放流6L/s。ダムの水の量はどうなる？",
+          "options": [
+            "変わらない",
+            "増える",
+            "減る"
+          ],
+          "correctIndex": 1,
+          "answer": "増える",
+          "hints": [
+            "入る量と出る量を比べよう。",
+            "10−6はプラス。"
+          ],
+          "explanation": "流入が放流より多いと貯水量が増える。",
+          "gameplay": "水門スライダーと水位変化",
+          "en": {
+            "title": "Here comes rain",
+            "prompt": "Inflow 10 L/s, outflow 6 L/s. What happens to storage?",
+            "options": [
+              "Unchanged",
+              "Increases",
+              "Decreases"
+            ],
+            "hints": [
+              "Compare inflow and outflow."
+            ],
+            "explanation": "Storage rises when inflow exceeds outflow.",
+            "answer": "Increases"
+          },
+          "scene": "dam",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "水門スライダーと水位変化"
+        },
+        {
+          "id": "M04-Q02",
+          "number": 2,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "水位をキープ",
+          "prompt": "流入20L/s。貯水量を一定にする放流量は？",
+          "options": [
+            "30L/s",
+            "20L/s",
+            "10L/s"
+          ],
+          "correctIndex": 1,
+          "answer": "20L/s",
+          "hints": [
+            "入る水と出る水を同じに。",
+            "収支がゼロになる量。"
+          ],
+          "explanation": "流入と流出が等しければ貯水量は変化しない。",
+          "gameplay": "流入・放流のバランス操作",
+          "en": {
+            "title": "Keep the level",
+            "prompt": "Inflow 20 L/s. What outflow keeps storage constant?",
+            "options": [
+              "30 L/s",
+              "20 L/s",
+              "10 L/s"
+            ],
+            "hints": [
+              "Balance the flows."
+            ],
+            "explanation": "Equal inflow and outflow keep storage constant.",
+            "answer": "20 L/s"
+          },
+          "scene": "balance",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "流入・放流のバランス操作"
+        },
+        {
+          "id": "M04-Q03",
+          "number": 3,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "どの壁が強い？",
+          "prompt": "ダムの水側の壁。水圧が最も大きいのはどこ？",
+          "options": [
+            "全部同じ",
+            "水面近く",
+            "底に近い部分"
+          ],
+          "correctIndex": 2,
+          "answer": "底に近い部分",
+          "hints": [
+            "水深を比べよう。",
+            "深いほど水圧が大きい。"
+          ],
+          "explanation": "水深に比例して水圧が増すため深い部分により大きい圧力がかかる。",
+          "gameplay": "壁の位置をタップして圧力表示",
+          "en": {
+            "title": "Strong dam wall",
+            "prompt": "Where is water pressure largest on the dam wall?",
+            "options": [
+              "Equal everywhere",
+              "Near surface",
+              "Near bottom"
+            ],
+            "hints": [
+              "Consider depth."
+            ],
+            "explanation": "Hydrostatic pressure increases with depth.",
+            "answer": "Near bottom"
+          },
+          "scene": "wall",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "壁の位置をタップして圧力表示"
+        },
+        {
+          "id": "M04-Q04",
+          "number": 4,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "発電と放流",
+          "prompt": "流入30L/s。水位一定、発電へ10L/s以上、別の水門へ15L/s以上。どれが成立？",
+          "options": [
+            "発電20・水門20",
+            "発電5・水門25",
+            "発電15・水門15"
+          ],
+          "correctIndex": 2,
+          "answer": "発電15・水門15",
+          "hints": [
+            "まず合計が流入と同じか。",
+            "次に両方の下限を確認。"
+          ],
+          "explanation": "15＋15は30で両方の下限も満たす。",
+          "gameplay": "2種類の水路を調整",
+          "en": {
+            "title": "Power and release",
+            "prompt": "Inflow 30 L/s, constant storage, power flow at least 10 and gate flow at least 15 L/s. Which works?",
+            "options": [
+              "20 + 20",
+              "5 + 25",
+              "15 + 15"
+            ],
+            "hints": [
+              "Sum the flows and check minima."
+            ],
+            "explanation": "15 + 15 meets both minima and balances inflow.",
+            "answer": "15 + 15"
+          },
+          "scene": "dam",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "2種類の水路を調整"
+        },
+        {
+          "id": "M04-Q05",
+          "number": 5,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "大雨の前に",
+          "prompt": "現在90L、容量100L。次の10秒は流入3L/s。あふれないため必要な一定放流の最小値は？",
+          "options": [
+            "1L/s",
+            "0L/s",
+            "2L/s"
+          ],
+          "correctIndex": 2,
+          "answer": "2L/s",
+          "hints": [
+            "空き容量は10L。",
+            "流入30Lのうち20Lを出す。"
+          ],
+          "explanation": "10秒間の流出が20L以上なら貯水量が100L以下になる。",
+          "gameplay": "10秒の水位シミュレーション",
+          "en": {
+            "title": "Before the storm",
+            "prompt": "Storage 90 L, capacity 100 L, inflow 3 L/s for 10 s. Minimum constant outflow to avoid overflow?",
+            "options": [
+              "1 L/s",
+              "0 L/s",
+              "2 L/s"
+            ],
+            "hints": [
+              "Only 10 L of extra storage is available."
+            ],
+            "explanation": "At least 20 L must leave in 10 s.",
+            "answer": "2 L/s"
+          },
+          "scene": "balance",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "10秒の水位シミュレーション"
+        },
+        {
+          "id": "M04-Q06",
+          "number": 6,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "下流の町を守れ",
+          "prompt": "流入12L/s、下流へ流せる上限は8L/s。次の10秒で必要な貯水の空きは最小何L？",
+          "options": [
+            "40L",
+            "120L",
+            "4L"
+          ],
+          "correctIndex": 0,
+          "answer": "40L",
+          "hints": [
+            "放流は上限の8にする。",
+            "1秒4L増える。"
+          ],
+          "explanation": "収支4L/s×10秒＝40L。",
+          "gameplay": "下流上限と空き容量を同時表示",
+          "en": {
+            "title": "Protect the town",
+            "prompt": "Inflow 12 L/s, downstream limit 8 L/s for 10 s. Minimum empty storage needed?",
+            "options": [
+              "40 L",
+              "120 L",
+              "4 L"
+            ],
+            "hints": [
+              "Store the difference for ten seconds."
+            ],
+            "explanation": "(12 − 8) × 10 = 40 L.",
+            "answer": "40 L"
+          },
+          "scene": "balance",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "下流上限と空き容量を同時表示"
+        },
+        {
+          "id": "M04-Q07",
+          "number": 7,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "広い貯水池",
+          "prompt": "同じ水量を入れる。垂直壁の貯水池Aの水面面積はBの2倍。水位の上昇量は？",
+          "options": [
+            "AはBの2倍",
+            "AはBの半分",
+            "同じ"
+          ],
+          "correctIndex": 1,
+          "answer": "AはBの半分",
+          "hints": [
+            "広い場所に水が広がる。",
+            "水位変化＝体積÷面積。"
+          ],
+          "explanation": "一定断面積なら面積2倍で同じ流入体積による水位上昇は半分。",
+          "gameplay": "池の形を選び水位差を比較",
+          "en": {
+            "title": "Wide reservoir",
+            "prompt": "Vertical-sided reservoir A has twice B's surface area. Add equal water volumes. Compare level rises.",
+            "options": [
+              "A twice B",
+              "A half B",
+              "Equal"
+            ],
+            "hints": [
+              "Volume = area × height."
+            ],
+            "explanation": "Doubling area halves the rise for equal volume.",
+            "answer": "A half B"
+          },
+          "scene": "reservoir",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "池の形を選び水位差を比較"
+        },
+        {
+          "id": "M04-Q08",
+          "number": 8,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "発電ミッション",
+          "prompt": "理想発電出力は水頭×流量に比例。同じ効率で3m×4L/s、2m×5L/s、1m×10L/s。最大は？",
+          "options": [
+            "3m×4L/s",
+            "2m×5L/s",
+            "1m×10L/s"
+          ],
+          "correctIndex": 0,
+          "answer": "3m×4L/s",
+          "hints": [
+            "高さも水量も必要。",
+            "積を比べて12、10、10。"
+          ],
+          "explanation": "同じ効率ではP=ρgQHに比例するため水頭と流量の積が最大の案が有利。",
+          "gameplay": "発電水頭・流量選択",
+          "en": {
+            "title": "Power mission",
+            "prompt": "Ideal power scales with head × flow at equal efficiency. Which is greatest?",
+            "options": [
+              "3 m × 4 L/s",
+              "2 m × 5 L/s",
+              "1 m × 10 L/s"
+            ],
+            "hints": [
+              "Compare products."
+            ],
+            "explanation": "12 exceeds 10, so the first gives the most power.",
+            "answer": "3 m × 4 L/s"
+          },
+          "scene": "power",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "発電水頭・流量選択"
+        },
+        {
+          "id": "M04-Q09",
+          "number": 9,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "洪水をやり過ごせ",
+          "prompt": "現在50L、容量80L。10秒間の流入6L/s、次の10秒は2L/s。放流を各区間一定、最大4L/s。最後に50Lへ戻すには？",
+          "options": [
+            "前半4・後半4L/s",
+            "前半2・後半6L/s",
+            "前半0・後半4L/s"
+          ],
+          "correctIndex": 0,
+          "answer": "前半4・後半4L/s",
+          "hints": [
+            "各区間の水量を順に計算。",
+            "前半70L、後半50Lになる案。"
+          ],
+          "explanation": "4・4なら前半20L増、後半20L減で容量内・放流上限内。",
+          "gameplay": "2区間の放流計画",
+          "en": {
+            "title": "Ride out the flood",
+            "prompt": "Start 50 L, capacity 80 L. Inflow 6 then 2 L/s for 10 s each. Outflow max 4 L/s. End at 50 L.",
+            "options": [
+              "4 then 4 L/s",
+              "2 then 6 L/s",
+              "0 then 4 L/s"
+            ],
+            "hints": [
+              "Check both intervals and capacity."
+            ],
+            "explanation": "4 then 4 gives +20 then −20 L within limits.",
+            "answer": "4 then 4 L/s"
+          },
+          "scene": "timeline",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "2区間の放流計画"
+        },
+        {
+          "id": "M04-Q10",
+          "number": 10,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "ダム総合司令",
+          "prompt": "現在60L、範囲40〜80L。次の10秒は流入5L/s、その次は1L/s。放流は各区間2〜4L/s。終了時60Lへ戻す計画は？",
+          "options": [
+            "前半3・後半2L/s",
+            "前半2・後半4L/s",
+            "前半4・後半2L/s"
+          ],
+          "correctIndex": 2,
+          "answer": "前半4・後半2L/s",
+          "hints": [
+            "途中で上限を超えないように。",
+            "4・2なら70Lから60Lへ。"
+          ],
+          "explanation": "最終量だけでなく途中の水位と放流範囲も守る必要がある。",
+          "gameplay": "時間軸上で水門2区間を操作",
+          "en": {
+            "title": "Dam commander",
+            "prompt": "Start 60 L, allowed 40–80 L. Inflow 5 then 1 L/s for 10 s each. Outflow 2–4 L/s. End at 60 L.",
+            "options": [
+              "3 then 2",
+              "2 then 4",
+              "4 then 2"
+            ],
+            "hints": [
+              "Check intermediate storage too."
+            ],
+            "explanation": "4 then 2 gives 70 L then 60 L; the other plans violate constraints.",
+            "answer": "4 then 2"
+          },
+          "scene": "timeline",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "時間軸上で水門2区間を操作"
+        }
+      ],
+      "enName": "Save the Dam!"
+    },
+    {
+      "id": "M05",
+      "name": "水圧実験ボックス",
+      "icon": "🧪",
+      "questions": [
+        {
+          "id": "M05-Q01",
+          "number": 1,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "ペットボトルの穴",
+          "prompt": "水面から2cm、5cm、8cmの穴。静止時の水圧が最大なのは？",
+          "options": [
+            "8cm",
+            "2cm",
+            "5cm"
+          ],
+          "correctIndex": 0,
+          "answer": "8cm",
+          "hints": [
+            "水面からの深さを見よう。",
+            "一番深い穴を選ぶ。"
+          ],
+          "explanation": "同じ液体では深いほどゲージ圧が大きい。",
+          "gameplay": "穴をタップして圧力計表示",
+          "en": {
+            "title": "Bottle holes",
+            "prompt": "Holes 2, 5, 8 cm below surface. Largest static pressure?",
+            "options": [
+              "8 cm",
+              "2 cm",
+              "5 cm"
+            ],
+            "hints": [
+              "Find the deepest hole."
+            ],
+            "explanation": "Gauge pressure rises with depth in the same liquid.",
+            "answer": "8 cm"
+          },
+          "scene": "holes",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "穴をタップして圧力計表示"
+        },
+        {
+          "id": "M05-Q02",
+          "number": 2,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "不思議な容器",
+          "prompt": "形が違う3容器に同じ水を入れ、同じ水深の点の圧力を比較する。",
+          "options": [
+            "全部同じ",
+            "一番大きい容器が最大",
+            "一番細い容器が最大"
+          ],
+          "correctIndex": 0,
+          "answer": "全部同じ",
+          "hints": [
+            "水の量ではなく水深。",
+            "形は静水圧に直接関係しない。"
+          ],
+          "explanation": "P=ρgh。容器の形が違っても密度と深さが同じなら圧力は等しい。",
+          "gameplay": "3容器の測定点を選択",
+          "en": {
+            "title": "Mystery vessels",
+            "prompt": "Three differently shaped vessels, same water and measurement depth. Compare pressure.",
+            "options": [
+              "All equal",
+              "Largest vessel highest",
+              "Narrowest highest"
+            ],
+            "hints": [
+              "Shape does not set pressure."
+            ],
+            "explanation": "P = ρgh, independent of vessel shape.",
+            "answer": "All equal"
+          },
+          "scene": "tanks",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "3容器の測定点を選択"
+        },
+        {
+          "id": "M05-Q03",
+          "number": 3,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "全方向からの圧力",
+          "prompt": "小さな圧力計を同じ水深で上・横・下向きに変える。静水圧は？",
+          "options": [
+            "下向きだけ大きい",
+            "横向きはゼロ",
+            "同じ"
+          ],
+          "correctIndex": 2,
+          "answer": "同じ",
+          "hints": [
+            "水は壁にも力をかける。",
+            "静止した水はどの向きにも圧力を伝える。"
+          ],
+          "explanation": "静止流体の一点での圧力は方向によらない。",
+          "gameplay": "圧力計を回転",
+          "en": {
+            "title": "Pressure everywhere",
+            "prompt": "Turn a tiny pressure sensor up, sideways and down at the same depth. Static pressure?",
+            "options": [
+              "Down only greater",
+              "Sideways zero",
+              "Equal"
+            ],
+            "hints": [
+              "Pressure is not a one-way force."
+            ],
+            "explanation": "Static fluid pressure at a point is independent of direction.",
+            "answer": "Equal"
+          },
+          "scene": "directions",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "圧力計を回転"
+        },
+        {
+          "id": "M05-Q04",
+          "number": 4,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "穴をふさいだボトル",
+          "prompt": "硬い密閉ボトルの底近くに小穴、上部は密閉。水の流れが弱まった。連続して流すための操作は？",
+          "options": [
+            "上部に空気の通り道を作る",
+            "ボトルを塗る",
+            "上部をさらに密閉する"
+          ],
+          "correctIndex": 0,
+          "answer": "上部に空気の通り道を作る",
+          "hints": [
+            "水が出ると中の空間はどうなる？",
+            "空気が入る道を作ろう。"
+          ],
+          "explanation": "空気が補給されないと内圧が下がり、流れが弱まる。通気で圧力差が維持されやすい。",
+          "gameplay": "通気弁の開閉比較",
+          "en": {
+            "title": "Sealed bottle",
+            "prompt": "A rigid sealed bottle with a bottom hole slows its flow. How can you keep water flowing?",
+            "options": [
+              "Vent the top",
+              "Paint bottle",
+              "Seal top more"
+            ],
+            "hints": [
+              "Air must replace departing water."
+            ],
+            "explanation": "Venting prevents falling interior pressure from opposing the flow.",
+            "answer": "Vent the top"
+          },
+          "scene": "bottle",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "通気弁の開閉比較"
+        },
+        {
+          "id": "M05-Q05",
+          "number": 5,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "逆さのコップ",
+          "prompt": "空気入りコップを逆さにしてゆっくり水中へ入れる。中に水が入りにくい理由は？",
+          "options": [
+            "水圧が消える",
+            "水に重さがない",
+            "閉じ込められた空気が空間を占める"
+          ],
+          "correctIndex": 2,
+          "answer": "閉じ込められた空気が空間を占める",
+          "hints": [
+            "空のコップにも何か入っている。",
+            "空気は押し縮められるが場所を取る。"
+          ],
+          "explanation": "閉じ込められた空気は水の侵入に抵抗し、深くすると圧縮される。",
+          "gameplay": "コップを上下して空気体積表示",
+          "en": {
+            "title": "Upside-down cup",
+            "prompt": "Lower an inverted air-filled cup into water. Why does little water enter?",
+            "options": [
+              "Pressure disappears",
+              "Water has no weight",
+              "Trapped air occupies space"
+            ],
+            "hints": [
+              "Air takes up space."
+            ],
+            "explanation": "Trapped air resists water entry and compresses at greater depths.",
+            "answer": "Trapped air occupies space"
+          },
+          "scene": "cup",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "コップを上下して空気体積表示"
+        },
+        {
+          "id": "M05-Q06",
+          "number": 6,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "浮く船と沈むかたまり",
+          "prompt": "同じ質量の粘土を塊から中空の船形にする。浮きやすくなる理由は？",
+          "options": [
+            "押しのけられる水の体積を大きくできる",
+            "水圧がなくなる",
+            "粘土の質量が必ず減る"
+          ],
+          "correctIndex": 0,
+          "answer": "押しのけられる水の体積を大きくできる",
+          "hints": [
+            "水に押し出される力を考えよう。",
+            "船形は同じ重さでも大きな体積を確保できる。"
+          ],
+          "explanation": "浮力は押しのけた水の重さに等しい。船形なら必要な浮力を沈み切る前に得やすい。",
+          "gameplay": "粘土の形を切替、浮沈判定",
+          "en": {
+            "title": "Floating clay boat",
+            "prompt": "Shape the same clay mass into a hollow boat. Why can it float?",
+            "options": [
+              "It can displace more water",
+              "Pressure vanishes",
+              "Clay mass always decreases"
+            ],
+            "hints": [
+              "Think about displaced water."
+            ],
+            "explanation": "Buoyancy equals displaced water weight; a hollow shape can reach enough displacement before submerging.",
+            "answer": "It can displace more water"
+          },
+          "scene": "boat",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "粘土の形を切替、浮沈判定"
+        },
+        {
+          "id": "M05-Q07",
+          "number": 7,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "細い管のふしぎ",
+          "prompt": "同じ水で、十分にぬれる細管と太管を水面に立てる。毛細管現象でより高く上がるのは？",
+          "options": [
+            "同じ",
+            "細い管",
+            "太い管"
+          ],
+          "correctIndex": 1,
+          "answer": "細い管",
+          "hints": [
+            "表面張力と管の壁が関係する。",
+            "同じぬれやすさなら半径が小さい方が有利。"
+          ],
+          "explanation": "ぬれ性が同じ理想毛細管では上昇高さは半径に反比例する。",
+          "gameplay": "管の太さを変えて上昇を比較",
+          "en": {
+            "title": "Capillary surprise",
+            "prompt": "Same wetting liquid in a thin and a thick tube. Which rises higher by capillary action?",
+            "options": [
+              "Equal",
+              "Thin tube",
+              "Thick tube"
+            ],
+            "hints": [
+              "Radius matters."
+            ],
+            "explanation": "For equal wetting, capillary rise is inversely proportional to radius.",
+            "answer": "Thin tube"
+          },
+          "scene": "capillary",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "管の太さを変えて上昇を比較"
+        },
+        {
+          "id": "M05-Q08",
+          "number": 8,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "水中の風船",
+          "prompt": "気体入りの柔らかい風船を深くする。気体量・温度一定、膜の張力は無視。",
+          "options": [
+            "小さくなる",
+            "大きくなる",
+            "必ず同じ"
+          ],
+          "correctIndex": 0,
+          "answer": "小さくなる",
+          "hints": [
+            "外側の水圧は増える。",
+            "気体の体積は圧力と反対に変化。"
+          ],
+          "explanation": "絶対圧が増すとボイルの法則により気体体積は減る。",
+          "gameplay": "深さと風船体積の連動",
+          "en": {
+            "title": "Underwater balloon",
+            "prompt": "Flexible gas balloon descends, constant gas and temperature, negligible membrane tension.",
+            "options": [
+              "Shrinks",
+              "Grows",
+              "Always unchanged"
+            ],
+            "hints": [
+              "Absolute pressure rises."
+            ],
+            "explanation": "Boyle's law predicts smaller gas volume at higher absolute pressure.",
+            "answer": "Shrinks"
+          },
+          "scene": "bubble",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "深さと風船体積の連動"
+        },
+        {
+          "id": "M05-Q09",
+          "number": 9,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "水のてこ",
+          "prompt": "理想密閉ピストンで小面積1cm²、大面積5cm²。小側を10cm押したとき大側の移動距離は？",
+          "options": [
+            "2cm",
+            "10cm",
+            "50cm"
+          ],
+          "correctIndex": 0,
+          "answer": "2cm",
+          "hints": [
+            "押し出した水の体積を求めよう。",
+            "1×10＝5×移動距離。"
+          ],
+          "explanation": "非圧縮の水では体積が保存され、大面積側は短い距離を動く。",
+          "gameplay": "ピストン連動と体積表示",
+          "en": {
+            "title": "Water lever",
+            "prompt": "Ideal sealed pistons: 1 cm² and 5 cm². Push small one 10 cm. Large piston travel?",
+            "options": [
+              "2 cm",
+              "10 cm",
+              "50 cm"
+            ],
+            "hints": [
+              "Conserve displaced volume."
+            ],
+            "explanation": "The larger area moves a shorter distance: 10/5 = 2 cm.",
+            "answer": "2 cm"
+          },
+          "scene": "piston",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "ピストン連動と体積表示"
+        },
+        {
+          "id": "M05-Q10",
+          "number": 10,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "水の圧力を測れ",
+          "prompt": "淡水密度1000kg/m³、重力加速度10m/s²と近似。水深3mのゲージ圧は？",
+          "options": [
+            "30kPa",
+            "3kPa",
+            "300kPa"
+          ],
+          "correctIndex": 0,
+          "answer": "30kPa",
+          "hints": [
+            "P＝密度×重力加速度×深さ。",
+            "30000Pa＝30kPa。"
+          ],
+          "explanation": "静水圧の式に値を代入。大気圧を含まない圧力差を求めた。",
+          "gameplay": "単位付き計器と計算入力",
+          "en": {
+            "title": "Measure pressure",
+            "prompt": "Fresh water density 1000 kg/m³, g = 10 m/s², depth 3 m. Gauge pressure?",
+            "options": [
+              "30 kPa",
+              "3 kPa",
+              "300 kPa"
+            ],
+            "hints": [
+              "Use ρgh and convert Pa to kPa."
+            ],
+            "explanation": "1000 × 10 × 3 = 30,000 Pa, excluding atmospheric pressure.",
+            "answer": "30 kPa"
+          },
+          "scene": "pressure",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "単位付き計器と計算入力"
+        }
+      ],
+      "enName": "Pressure Experiments"
+    },
+    {
+      "id": "M06",
+      "name": "水の迷宮ビルダー",
+      "icon": "🧩",
+      "questions": [
+        {
+          "id": "M06-Q01",
+          "number": 1,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "花に水を届けよう",
+          "prompt": "タンクから花まで水路が途中で切れている。花はタンク水面より低い。",
+          "options": [
+            "途中に壁を置く",
+            "出口をふさぐ",
+            "切れた部分を管でつなぐ"
+          ],
+          "correctIndex": 2,
+          "answer": "切れた部分を管でつなぐ",
+          "hints": [
+            "水が通る道を探そう。",
+            "切れ目をつなげれば流れる。"
+          ],
+          "explanation": "供給水面より低い出口への連続した開いた経路が必要。",
+          "gameplay": "グリッド上で直管を配置",
+          "en": {
+            "title": "Water the flowers",
+            "prompt": "A pipe from tank to flowers is broken; flowers are below tank surface.",
+            "options": [
+              "Build a wall",
+              "Block outlet",
+              "Connect the gap"
+            ],
+            "hints": [
+              "A continuous path is needed."
+            ],
+            "explanation": "A continuous open path to a lower outlet enables gravity flow.",
+            "answer": "Connect the gap"
+          },
+          "scene": "pipe",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "グリッド上で直管を配置"
+        },
+        {
+          "id": "M06-Q02",
+          "number": 2,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "曲がり角の水路",
+          "prompt": "水路の角で管の口が別方向を向いている。",
+          "options": [
+            "入口に栓をする",
+            "曲がり管を回転して両側をつなぐ",
+            "直管を隣に置くだけ"
+          ],
+          "correctIndex": 1,
+          "answer": "曲がり管を回転して両側をつなぐ",
+          "hints": [
+            "管の口同士を見よう。",
+            "角はL字管で接続。"
+          ],
+          "explanation": "管路は隣接する開口同士が連続しないと流れない。",
+          "gameplay": "L字パーツ回転",
+          "en": {
+            "title": "Around the corner",
+            "prompt": "At a corner, pipe openings face the wrong directions.",
+            "options": [
+              "Plug inlet",
+              "Rotate elbow to connect both sides",
+              "Place straight pipe nearby"
+            ],
+            "hints": [
+              "Align the openings."
+            ],
+            "explanation": "Adjacent pipe openings must connect to carry water.",
+            "answer": "Rotate elbow to connect both sides"
+          },
+          "scene": "pipe",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "L字パーツ回転"
+        },
+        {
+          "id": "M06-Q03",
+          "number": 3,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "二つの畑",
+          "prompt": "1本の水路から同じ高さの2つの畑へ水を送りたい。",
+          "options": [
+            "直管1本だけ置く",
+            "片方の出口を塞ぐ",
+            "T字分岐を置く"
+          ],
+          "correctIndex": 2,
+          "answer": "T字分岐を置く",
+          "hints": [
+            "道を二つに分けよう。",
+            "分岐できる形を選ぶ。"
+          ],
+          "explanation": "T字管で連続する流路を2方向に分けられる。",
+          "gameplay": "T字管配置と2ゴール判定",
+          "en": {
+            "title": "Two fields",
+            "prompt": "Send water from one pipe to two fields at equal height.",
+            "options": [
+              "One straight pipe",
+              "Block one outlet",
+              "Use a T-junction"
+            ],
+            "hints": [
+              "Split the path."
+            ],
+            "explanation": "A T-junction divides a continuous path into two branches.",
+            "answer": "Use a T-junction"
+          },
+          "scene": "branch",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "T字管配置と2ゴール判定"
+        },
+        {
+          "id": "M06-Q04",
+          "number": 4,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "逆止弁の罠",
+          "prompt": "水は左から右へ流したい。逆止弁が右から左向き。",
+          "options": [
+            "弁をそのままにする",
+            "水の色を変える",
+            "弁を左から右向きに回転する"
+          ],
+          "correctIndex": 2,
+          "answer": "弁を左から右向きに回転する",
+          "hints": [
+            "逆止弁は一方向だけ。",
+            "矢印を流したい方向へ。"
+          ],
+          "explanation": "逆止弁は指定された方向の流れを通し、逆向きを抑える。",
+          "gameplay": "弁パーツ方向判定",
+          "en": {
+            "title": "Check valve trap",
+            "prompt": "Water should flow left to right, but the check valve points right to left.",
+            "options": [
+              "Leave valve",
+              "Change water color",
+              "Reverse valve"
+            ],
+            "hints": [
+              "Follow the allowed direction."
+            ],
+            "explanation": "A check valve allows flow in one direction and resists reverse flow.",
+            "answer": "Reverse valve"
+          },
+          "scene": "check",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "弁パーツ方向判定"
+        },
+        {
+          "id": "M06-Q05",
+          "number": 5,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "節水の迷宮",
+          "prompt": "同じ太さと曲がり数の管、供給と出口高さも同じ。長さ2m・5m・8mの経路で流量を増やすには？",
+          "options": [
+            "8m経路",
+            "5m経路",
+            "2m経路"
+          ],
+          "correctIndex": 2,
+          "answer": "2m経路",
+          "hints": [
+            "長い管ほど摩擦の影響が大きい。",
+            "他の条件は同じ。"
+          ],
+          "explanation": "同じ水頭差なら摩擦損失の小さい短い管で一般に流量が多くなる。",
+          "gameplay": "経路を描いて抵抗を比較",
+          "en": {
+            "title": "Water-saving maze",
+            "prompt": "Equal diameter and bends, same head. Choose 2, 5 or 8 m pipe for greater flow.",
+            "options": [
+              "8 m",
+              "5 m",
+              "2 m"
+            ],
+            "hints": [
+              "Shorter pipe means less friction."
+            ],
+            "explanation": "Under equal head, a shorter pipe generally has less friction loss.",
+            "answer": "2 m"
+          },
+          "scene": "pipe",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "経路を描いて抵抗を比較"
+        },
+        {
+          "id": "M06-Q06",
+          "number": 6,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "水は坂を越える？",
+          "prompt": "開放タンク水面2m。空の管で高さ3mの山を越え、出口1mに流したい。ポンプなし・充水なし。",
+          "options": [
+            "空の管のまま高い山を越える",
+            "山を避けて水面以下の連続経路にする",
+            "出口を4mにする"
+          ],
+          "correctIndex": 1,
+          "answer": "山を避けて水面以下の連続経路にする",
+          "hints": [
+            "出口だけでなく途中の状態も大切。",
+            "水で満たされていない高い山越えは始まりにくい。"
+          ],
+          "explanation": "サイフォンの充水条件がなければ水面より高い空の山越え管は自力で開始できない。",
+          "gameplay": "高さ付き盤面の経路配置",
+          "en": {
+            "title": "Over the hill?",
+            "prompt": "Tank surface 2 m, empty pipe crest 3 m, outlet 1 m. No pump or priming.",
+            "options": [
+              "Use empty high pipe",
+              "Route below water surface",
+              "Raise outlet to 4 m"
+            ],
+            "hints": [
+              "An empty uphill crest will not prime itself."
+            ],
+            "explanation": "Without priming, gravity cannot start flow through a crest above the supply surface.",
+            "answer": "Route below water surface"
+          },
+          "scene": "hill",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "高さ付き盤面の経路配置"
+        },
+        {
+          "id": "M06-Q07",
+          "number": 7,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "ふたつの色の水",
+          "prompt": "青の水は青い出口、赤の水は赤い出口へ。途中で合流禁止。",
+          "options": [
+            "T字で2色を合流させる",
+            "独立した2本の水路を作る",
+            "両方を青い出口に接続"
+          ],
+          "correctIndex": 1,
+          "answer": "独立した2本の水路を作る",
+          "hints": [
+            "交差と接続は違う。",
+            "別々の管を使う。"
+          ],
+          "explanation": "連結した流路では流体が混ざり得るため、独立経路が必要。",
+          "gameplay": "色別経路・非接続交差パーツ",
+          "en": {
+            "title": "Two water colors",
+            "prompt": "Blue water to blue outlet, red to red. No mixing.",
+            "options": [
+              "Join colors at T",
+              "Use separate paths",
+              "Connect both to blue"
+            ],
+            "hints": [
+              "Keep flows apart."
+            ],
+            "explanation": "Independent flow paths prevent mixing.",
+            "answer": "Use separate paths"
+          },
+          "scene": "colorpipe",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "色別経路・非接続交差パーツ"
+        },
+        {
+          "id": "M06-Q08",
+          "number": 8,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "強すぎる水流",
+          "prompt": "同じタンクから左右へ流す。左の流量だけ下げたい。",
+          "options": [
+            "右だけ絞る",
+            "水面を両方同時に上げる",
+            "左の調整弁を絞る"
+          ],
+          "correctIndex": 2,
+          "answer": "左の調整弁を絞る",
+          "hints": [
+            "片方だけ抵抗を変える。",
+            "左のバルブが対象。"
+          ],
+          "explanation": "固定水頭の供給モデルでは左の抵抗を増やすと左の流量を減らせる。",
+          "gameplay": "分岐流量メーターと局所弁",
+          "en": {
+            "title": "Too much flow",
+            "prompt": "Fixed-head tank feeds two branches. Reduce only left branch flow.",
+            "options": [
+              "Throttle right",
+              "Raise tank level",
+              "Throttle left valve"
+            ],
+            "hints": [
+              "Increase left resistance."
+            ],
+            "explanation": "At fixed head, more resistance in left branch reduces its flow.",
+            "answer": "Throttle left valve"
+          },
+          "scene": "branch",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "分岐流量メーターと局所弁"
+        },
+        {
+          "id": "M06-Q09",
+          "number": 9,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "高台の貯水槽",
+          "prompt": "供給水面1m、高台の受け側水面4m。管は接続済み。安定して水を送るには？",
+          "options": [
+            "損失も含め3m超の水頭を加えるポンプを使う",
+            "出口を太くするだけ",
+            "逆止弁を増やすだけ"
+          ],
+          "correctIndex": 0,
+          "answer": "損失も含め3m超の水頭を加えるポンプを使う",
+          "hints": [
+            "重力に逆らうエネルギーが必要。",
+            "水面差は3m。"
+          ],
+          "explanation": "ポンプの水頭が水面差と管路損失を上回る必要がある。",
+          "gameplay": "ポンプ選択と水頭収支",
+          "en": {
+            "title": "Hilltop tank",
+            "prompt": "Supply surface 1 m, receiving surface 4 m. Pipes connected. How to maintain flow?",
+            "options": [
+              "Pump head greater than 3 m plus losses",
+              "Only widen outlet",
+              "Add check valves only"
+            ],
+            "hints": [
+              "Overcome height and losses."
+            ],
+            "explanation": "Pump head must exceed elevation difference and pipe losses.",
+            "answer": "Pump head greater than 3 m plus losses"
+          },
+          "scene": "hill",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "ポンプ選択と水頭収支"
+        },
+        {
+          "id": "M06-Q10",
+          "number": 10,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "街の水道網",
+          "prompt": "3つの家へ給水。2本までの供給枝管、全て接続、逆流防止が必要。",
+          "options": [
+            "1枝をT字分岐し各家に接続、供給向きの逆止弁",
+            "2枝で1軒を未接続にする",
+            "枝を3本にして各家に接続"
+          ],
+          "correctIndex": 0,
+          "answer": "1枝をT字分岐し各家に接続、供給向きの逆止弁",
+          "hints": [
+            "分岐すれば枝の上限を守れる。",
+            "3軒すべてと弁の向きを確認。"
+          ],
+          "explanation": "分岐・接続・資源数・一方向性の制約を同時に満たす。",
+          "gameplay": "複数ゴールと部品数制限",
+          "en": {
+            "title": "City water network",
+            "prompt": "Supply three houses with at most two supply branches, all connected, reverse flow prevention.",
+            "options": [
+              "Split one branch with T and use correctly directed check valves",
+              "Leave one house disconnected",
+              "Use three branches"
+            ],
+            "hints": [
+              "Check connectivity and limits."
+            ],
+            "explanation": "The network must satisfy branching, connection and direction constraints.",
+            "answer": "Split one branch with T and use correctly directed check valves"
+          },
+          "scene": "network",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "複数ゴールと部品数制限"
+        }
+      ],
+      "enName": "Water Maze Builder"
+    },
+    {
+      "id": "M07",
+      "name": "水中いきもの探検",
+      "icon": "🐠",
+      "questions": [
+        {
+          "id": "M07-Q01",
+          "number": 1,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "水面の生き物",
+          "prompt": "水面近くに浮かぶクラゲを探したい。探査機の移動先は？",
+          "options": [
+            "水深2m",
+            "水深200m",
+            "水深1000m"
+          ],
+          "correctIndex": 0,
+          "answer": "水深2m",
+          "hints": [
+            "水面はどこ？",
+            "最も浅い地点。"
+          ],
+          "explanation": "水面近くと深海では環境が異なる。この問題のクラゲは水面近くにいる設定。",
+          "gameplay": "深度選択と生物発見",
+          "en": {
+            "title": "Surface creature",
+            "prompt": "Find a jellyfish known in this scenario to be near the surface.",
+            "options": [
+              "2 m",
+              "200 m",
+              "1000 m"
+            ],
+            "hints": [
+              "Search the stated habitat."
+            ],
+            "explanation": "Surface and deep habitats differ; this creature is near the surface in the scenario.",
+            "answer": "2 m"
+          },
+          "scene": "jelly",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "深度選択と生物発見"
+        },
+        {
+          "id": "M07-Q02",
+          "number": 2,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "魚の浮力",
+          "prompt": "浮き袋を持つ魚が水中でほぼ一定の深さにとどまる。力の関係は？",
+          "options": [
+            "重力がゼロ",
+            "浮力がゼロ",
+            "浮力と重力がほぼつり合う"
+          ],
+          "correctIndex": 2,
+          "answer": "浮力と重力がほぼつり合う",
+          "hints": [
+            "上下に動かない理由。",
+            "上向きと下向きの力を比べよう。"
+          ],
+          "explanation": "中性浮力では浮力と重力がつり合う。実際の魚は泳いで調整することもある。",
+          "gameplay": "浮き袋モデルの体積調整",
+          "en": {
+            "title": "Fish buoyancy",
+            "prompt": "A fish with a swim bladder stays at nearly constant depth. Forces?",
+            "options": [
+              "No gravity",
+              "No buoyancy",
+              "Buoyancy and weight nearly balance"
+            ],
+            "hints": [
+              "Think of neutral buoyancy."
+            ],
+            "explanation": "Neutral buoyancy balances weight and buoyancy; fish may also swim to adjust.",
+            "answer": "Buoyancy and weight nearly balance"
+          },
+          "scene": "fish",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "浮き袋モデルの体積調整"
+        },
+        {
+          "id": "M07-Q03",
+          "number": 3,
+          "difficulty": "初級",
+          "access": "FREE",
+          "title": "深くなるほど暗い",
+          "prompt": "光の届く海域で、表層から深くなると太陽光は一般にどうなる？",
+          "options": [
+            "変わらない",
+            "強くなる",
+            "弱くなる"
+          ],
+          "correctIndex": 2,
+          "answer": "弱くなる",
+          "hints": [
+            "水は光を吸収・散乱する。",
+            "水面から遠いほど光は減る。"
+          ],
+          "explanation": "水中では光が吸収・散乱され、一般に深度とともに弱まる。",
+          "gameplay": "深度と光量メーター",
+          "en": {
+            "title": "Darker depths",
+            "prompt": "How does sunlight generally change as depth increases?",
+            "options": [
+              "Unchanged",
+              "Stronger",
+              "Weaker"
+            ],
+            "hints": [
+              "Water absorbs and scatters light."
+            ],
+            "explanation": "Light generally decreases with depth through absorption and scattering.",
+            "answer": "Weaker"
+          },
+          "scene": "light",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "深度と光量メーター"
+        },
+        {
+          "id": "M07-Q04",
+          "number": 4,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "深海の空気ポケット",
+          "prompt": "深海の生き物の多くに体内の大きな気体空間が少ない理由として適切なのは？",
+          "options": [
+            "気体は高圧で圧縮されやすい",
+            "水圧が深海ではゼロ",
+            "気体は深海で必ず増える"
+          ],
+          "correctIndex": 0,
+          "answer": "気体は高圧で圧縮されやすい",
+          "hints": [
+            "水と空気の圧縮されやすさの違い。",
+            "圧力が高いと気体体積は小さくなる。"
+          ],
+          "explanation": "気体空間は圧力変化の影響を受けやすい。深海適応は種によってさまざま。",
+          "gameplay": "気体あり・なしの比較モデル",
+          "en": {
+            "title": "Deep-sea air pockets",
+            "prompt": "Why do many deep-sea organisms lack large gas cavities?",
+            "options": [
+              "Gas compresses under high pressure",
+              "Deep-sea pressure is zero",
+              "Gas always expands in deep sea"
+            ],
+            "hints": [
+              "Gas volume responds to pressure."
+            ],
+            "explanation": "Gas spaces are sensitive to pressure; adaptations differ by species.",
+            "answer": "Gas compresses under high pressure"
+          },
+          "scene": "bubble",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "気体あり・なしの比較モデル"
+        },
+        {
+          "id": "M07-Q05",
+          "number": 5,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "ウミガメの浮上",
+          "prompt": "海中にいるウミガメが呼吸をするため向かう場所は？",
+          "options": [
+            "さらに深い海溝",
+            "水面",
+            "海底の砂の中"
+          ],
+          "correctIndex": 1,
+          "answer": "水面",
+          "hints": [
+            "ウミガメは魚ではない。",
+            "肺で空気を呼吸する。"
+          ],
+          "explanation": "ウミガメは肺呼吸をする爬虫類で、水面に出て空気を吸う。",
+          "gameplay": "浮上ルート選択",
+          "en": {
+            "title": "Sea turtle surfacing",
+            "prompt": "Where must an underwater sea turtle go to breathe?",
+            "options": [
+              "Deeper trench",
+              "Surface",
+              "Under sand"
+            ],
+            "hints": [
+              "It has lungs."
+            ],
+            "explanation": "Sea turtles are air-breathing reptiles and surface to breathe.",
+            "answer": "Surface"
+          },
+          "scene": "turtle",
+          "display": "3D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "浮上ルート選択"
+        },
+        {
+          "id": "M07-Q06",
+          "number": 6,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "プランクトンの旅",
+          "prompt": "自力で流れに逆らいにくいプランクトン。海流が右向きなら主にどこへ運ばれる？",
+          "options": [
+            "右",
+            "左",
+            "必ず同じ場所"
+          ],
+          "correctIndex": 0,
+          "answer": "右",
+          "hints": [
+            "水そのものが移動している。",
+            "流れの方向を見よう。"
+          ],
+          "explanation": "プランクトンの移動は海流の影響を強く受ける。",
+          "gameplay": "流れ矢印と漂流粒子",
+          "en": {
+            "title": "Plankton journey",
+            "prompt": "Plankton cannot easily swim against a rightward current. Where is it mainly carried?",
+            "options": [
+              "Right",
+              "Left",
+              "Always stays"
+            ],
+            "hints": [
+              "Follow the current."
+            ],
+            "explanation": "Plankton movement is strongly affected by currents.",
+            "answer": "Right"
+          },
+          "scene": "current",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "流れ矢印と漂流粒子"
+        },
+        {
+          "id": "M07-Q07",
+          "number": 7,
+          "difficulty": "中級",
+          "access": "PRO",
+          "title": "海水と淡水の浮力",
+          "prompt": "同じ体積の探査機を完全に沈める。海水は淡水より密度が高い。浮力が大きいのは？",
+          "options": [
+            "同じ",
+            "淡水",
+            "海水"
+          ],
+          "correctIndex": 2,
+          "answer": "海水",
+          "hints": [
+            "押しのけた水の重さに注目。",
+            "同じ体積なら密度の高い水が重い。"
+          ],
+          "explanation": "アルキメデスの原理により浮力は押しのけた液体の重さに等しい。",
+          "gameplay": "海・湖切替と力の矢印",
+          "en": {
+            "title": "Fresh vs saltwater buoyancy",
+            "prompt": "Identical fully submerged craft. Seawater is denser. Where is buoyancy greater?",
+            "options": [
+              "Equal",
+              "Fresh water",
+              "Seawater"
+            ],
+            "hints": [
+              "Displaced water weight matters."
+            ],
+            "explanation": "Archimedes' principle gives greater buoyancy in denser liquid.",
+            "answer": "Seawater"
+          },
+          "scene": "density",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "海・湖切替と力の矢印"
+        },
+        {
+          "id": "M07-Q08",
+          "number": 8,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "深海カメラの窓",
+          "prompt": "教材上の生息範囲が200〜400mの生物を撮影する。機体の許容差圧3000kPa、水圧10kPa/m。どの撮影深度が条件内？",
+          "options": [
+            "100m",
+            "350m",
+            "250m"
+          ],
+          "correctIndex": 2,
+          "answer": "250m",
+          "hints": [
+            "生物の範囲と機体の限界を重ねよう。",
+            "機体は300mまでの教材設定。"
+          ],
+          "explanation": "250mだけが200〜400mと300m以下の両方を満たす。実機の安全基準ではない。",
+          "gameplay": "生息帯と耐圧範囲を重ねる",
+          "en": {
+            "title": "Deep camera window",
+            "prompt": "Scenario habitat 200–400 m; camera rating 3000 kPa, 10 kPa/m. Which depth works?",
+            "options": [
+              "100 m",
+              "350 m",
+              "250 m"
+            ],
+            "hints": [
+              "Meet both habitat and pressure constraints."
+            ],
+            "explanation": "250 m is in range and at or below 300 m. Not a real safety standard.",
+            "answer": "250 m"
+          },
+          "scene": "route",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "生息帯と耐圧範囲を重ねる"
+        },
+        {
+          "id": "M07-Q09",
+          "number": 9,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "動かない探査機",
+          "prompt": "海流が右へ2m/s。探査機が水に対して左へ2m/sで進むと海底に対する速度は？",
+          "options": [
+            "0m/s",
+            "右へ4m/s",
+            "左へ4m/s"
+          ],
+          "correctIndex": 0,
+          "answer": "0m/s",
+          "hints": [
+            "流れと機体の相対速度を合成。",
+            "右2と左2が打ち消し合う。"
+          ],
+          "explanation": "地面基準の速度は流速と水に対する機体速度のベクトル和。",
+          "gameplay": "推進方向と海流の相殺",
+          "en": {
+            "title": "Stationary explorer",
+            "prompt": "Current 2 m/s right; craft moves 2 m/s left relative to water. Ground speed?",
+            "options": [
+              "0 m/s",
+              "4 m/s right",
+              "4 m/s left"
+            ],
+            "hints": [
+              "Add velocity vectors."
+            ],
+            "explanation": "Equal opposite velocities cancel.",
+            "answer": "0 m/s"
+          },
+          "scene": "vectors",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "推進方向と海流の相殺"
+        },
+        {
+          "id": "M07-Q10",
+          "number": 10,
+          "difficulty": "上級",
+          "access": "PRO",
+          "title": "深海生態系の撮影",
+          "prompt": "教材上の観察帯400〜600m、探査機許容差圧6000kPa、必要耐圧は水圧×1.2。水圧10kPa/m。候補は450・550・350m。",
+          "options": [
+            "450m",
+            "350m",
+            "550m"
+          ],
+          "correctIndex": 0,
+          "answer": "450m",
+          "hints": [
+            "観察帯と余裕込みの上限を確認。",
+            "最大500mまで。"
+          ],
+          "explanation": "450mは観察範囲内で必要耐圧5400kPa。550mは耐圧条件外、350mは観察帯外。",
+          "gameplay": "観察地点と余裕を含む耐圧判定",
+          "en": {
+            "title": "Film deep ecology",
+            "prompt": "Scenario habitat 400–600 m; rating 6000 kPa; required pressure = depth × 10 × 1.2. Choose depth.",
+            "options": [
+              "450 m",
+              "350 m",
+              "550 m"
+            ],
+            "hints": [
+              "Check habitat and rating."
+            ],
+            "explanation": "450 m needs 5400 kPa and is in range; others fail one constraint.",
+            "answer": "450 m"
+          },
+          "scene": "route",
+          "display": "2D",
+          "explanationDisplay": "2D",
+          "interactionStatus": "choice-prototype",
+          "productionInteraction": "観察地点と余裕を含む耐圧判定"
+        }
+      ],
+      "enName": "Underwater Wildlife"
+    }
+  ]
+}
